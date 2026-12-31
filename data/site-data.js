@@ -211,7 +211,8 @@ window.SITE = {
       "ja": {
         "place": "東京 渋谷ヒカリエホール",
         "what": "PLUG IN Editorial 出展"
-      }
+      },
+      "image": "assets/img/pop-hikarie.webp"
     },
     {
       "date": "2024.9.5 – 15",
