@@ -13,7 +13,7 @@
   const fit = (c, w, h, ww, wh) => { const t = Math.tan(c.fov * Math.PI / 360); return Math.max(ww / 2 / (t * w / h), wh / 2 / t); };
   function aim() {
     if (!m) return; const w = m.w, h = m.h, g = m.goal; let d;
-    if (on < 0) { d = fit(m.cam, w, h, tall ? 21 : 35, tall ? 34 : 23); Object.assign(g, { tx: tall ? 0 : 3.25, ty: tall ? -3.4 : -.9, tz: 0, pitch: .98 + pit, yaw: (tall ? 0 : -.22) + yaw, dist: d * zoom, ox: 0, oy: tall ? .02 : -.02 }); }
+    if (on < 0) { d = fit(m.cam, w, h, tall ? 21 : 35, tall ? 34 : 25); Object.assign(g, { tx: tall ? 0 : 3.25, ty: tall ? -3.4 : -.9, tz: 0, pitch: .98 + pit, yaw: (tall ? 0 : -.22) + yaw, dist: d * zoom, ox: 0, oy: tall ? .02 : -.02 }); }
     else { const [x, y] = pos(on), r = side[on] === 'retail'; d = fit(m.cam, w, h, tall ? 6.2 : 10.6, tall ? 10.4 : 6); Object.assign(g, { tx: x, ty: y, tz: .75, pitch: .42 + pit, yaw: (r ? .3 : -.3) + yaw, dist: d * zoom + hop, ox: tall ? 0 : r ? .32 : -.32, oy: tall ? .3 : .02 }); }
     m.kick();
   }

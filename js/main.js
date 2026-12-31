@@ -91,12 +91,12 @@
   function openHome() {
     if (minis.home !== undefined) return; minis.home = null;
     const m = mini('home', 'mini-home', {
-      par: .32, sets: [{ name: 'popup' }, { name: 'studio' }], cam: { pitch: .36, yaw: 0, dist: 20, tx: 0, ty: 0, tz: .9, fov: 26 }, arc: { n: 24, r: 12.5, gap: .028, h: 1.74, y: -6, z: 1.32, speed: .014, order: [0, 5, 1, 8, 3, 9, 11, 2] },
+      par: .32, sets: [{ name: 'popup' }, { name: 'studio' }], cam: { pitch: .36, yaw: 0, dist: 20, tx: 0, ty: 0, tz: .9, fov: 26 }, arc: { n: 32, r: 12.5, gap: .028, h: 1.3, y: -6, z: 2, speed: .014, order: [0, 5, 1, 8, 3, 9, 11, 2] },
       layout(m, w, h) {
         const tall = w < 761 || w / h < .85; m.tall = tall; $('#home-top').classList.toggle('tall', tall);
-        const P = tall ? [{ x: 0, y: 0, z: w > 600 ? 2.05 : 2.25 }, { x: 0, y: 0, z: -2.75 }] : [{ x: -2.72, y: 0, z: 0 }, { x: 2.72, y: 0, z: 0 }];
-        m.o.sets.forEach((s, i) => Object.assign(s, P[i])); m.items.forEach((s, i) => Object.assign(s, P[i])); Object.assign(m.o.arc, tall ? { z: -.42, s: .72 } : { z: 1.32, s: 1 });
-        const H = Math.max(h, 360), wh = tall ? 8.3 * H / Math.max(200, H - 318) : 7.6 * H / (H - 72), c = tall ? { pitch: .3, tz: .92 } : { pitch: .36, tz: 1.09 + Math.max(0, 72 / H - .084) * wh }; both(m, { ...c, dist: fit(m.cam, w, h, tall ? (w > 600 ? 9 : 6) : 13, wh) });
+        const P = tall ? [{ x: 0, y: 0, z: w > 600 ? 2.05 : 2.25 }, { x: 0, y: 0, z: -3.05 }] : [{ x: -2.72, y: 0, z: 0 }, { x: 2.72, y: 0, z: 0 }];
+        m.o.sets.forEach((s, i) => Object.assign(s, P[i])); m.items.forEach((s, i) => Object.assign(s, P[i])); Object.assign(m.o.arc, tall ? { z: -.34, s: .8 } : { z: 1.98, s: 1 });
+        const H = Math.max(h, 360), wh = tall ? 8.7 * H / Math.max(200, H - 318) : 7.75 * H / (H - 72), c = tall ? { pitch: .3, tz: .92 } : { pitch: .36, tz: 1.09 + Math.max(0, 72 / H - .084) * wh }; both(m, { ...c, dist: fit(m.cam, w, h, tall ? (w > 600 ? 9 : 6) : 13, wh) });
       },
     });
     if (m) m.opened.then(() => { homeRun(); m.pop(0); setTimeout(() => m.pop(1), 260); });
@@ -132,11 +132,20 @@
       new IntersectionObserver(e => { const v = e[0].isIntersecting; m.run(v); if (v) m.opened.then(() => m.pop(0)); }, { threshold: .3, root: V }).observe($('#mini-map'));
     }, { root: V, rootMargin: '80% 0px' }); io.observe(box);
   }
+  /* 쇼윈도: 고른 영상 창이 넓어짐 */
+  function openWins() {
+    const box = $('#wins'), V = views.retail, L = $$('ol>li', box); let auto = !REDUCED, clock = 0, cur = 0, vis = false;
+    const play = () => L.forEach((l, i) => { const v = $('video', l), on = vis && !REDUCED && (i === cur || innerWidth > 760); if (on) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else if (v.src) v.pause(); });
+    const pick = (i, by) => { cur = i; L.forEach((l, k) => { l.classList.toggle('on', k === i); $('button', l).setAttribute('aria-pressed', k === i); }); if (by && innerWidth <= 760) $('ol', box).scrollTo({ left: L[i].offsetLeft - 20, behavior: 'smooth' }); play(); };
+    L.forEach((l, i) => { const b = $('button', l); b.addEventListener('click', () => { auto = false; pick(i, true); }); if (FINE) b.addEventListener('pointerenter', () => { auto = false; pick(i); }); });
+    let st = 0; $('ol', box).addEventListener('scroll', () => { if (innerWidth > 760) return; clearTimeout(st); st = setTimeout(() => { const o = $('ol', box), m = o.scrollLeft + o.clientWidth / 2; let b = 0, d = 1e9; L.forEach((l, i) => { const q = Math.abs(l.offsetLeft + l.offsetWidth / 2 - m); if (q < d) { d = q; b = i; } }); if (b !== cur) pick(b); }, 90); }, { passive: true });
+    new IntersectionObserver(e => { vis = e[0].isIntersecting; play(); clearInterval(clock); if (vis) clock = setInterval(() => { if (auto && innerWidth > 760 && !document.hidden && !dlg.open) pick((cur + 1) % L.length); }, 5000); }, { root: V, threshold: .15 }).observe($('ol', box));
+  }
   function openRetail() {
     if (minis.retail !== undefined) return; minis.retail = null;
     const m = mini('retail', 'mini-retail', { sets: [{ name: 'popup' }], cam: { pitch: .42, yaw: -.42, dist: 14, tx: 0, ty: 0, tz: .85, fov: 26 }, layout(m, w, h) { const top = innerWidth < 761 ? 10 : 84, wh = 4.35 * h / Math.max(120, h - top); both(m, { dist: fit(m.cam, w, h, 6.2, wh), tz: .85 + top / h * wh * .42 }); } });
     if (m) watch(m, $('#mini-retail'), true);
-    stage('nextR', 'next-r', ['europe', 'online'], views.retail); openMap();
+    stage('nextR', 'next-r', ['europe', 'online'], views.retail); openMap(); openWins();
   }
   function openContent() {
     if (minis.line !== undefined) return; minis.line = null;
