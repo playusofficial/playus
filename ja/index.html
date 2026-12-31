@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PLAYUS | 日本での流通とAI映像制作</title>
-<meta name="description" content="日本でのブランド流通 PLAYUS JAPAN、ポップアップの流通プラットフォーム COSS BEAUTY、映画・アニメーション・広告制作 PLAYUS AI STUDIO。釜山と東京に事務所を置いています。">
+<meta name="description" content="日本でのポップアップとブランド流通、映画・アニメーション・広告の制作、AI映像制作の教育。釜山と東京にオフィスを置くPLAYUSです。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="PLAYUS | 日本での流通とAI映像制作">
-<meta property="og:description" content="PLAYUS JAPAN, COSS BEAUTY, PLAYUS AI STUDIO">
+<meta property="og:description" content="日本での流通、AI映像制作、制作教育">
 <meta property="og:image" content="https://playusofficial.github.io/playus/assets/img/og.jpg">
 <meta property="og:url" content="https://playusofficial.github.io/playus/ja/">
 <meta property="og:locale" content="ja_JP">
@@ -17,8 +17,8 @@
 <link rel="canonical" href="https://playusofficial.github.io/playus/ja/">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../css/style.css?v=8">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"PLAYUS Co., Ltd.","alternateName":"PLAYUS","url":"https://playusofficial.github.io/playus/","email":"playusofficial@gmail.com","brand":[{"@type":"Brand","name":"PLAYUS JAPAN"},{"@type":"Brand","name":"COSS BEAUTY"},{"@type":"Brand","name":"PLAYUS AI STUDIO"}],"founder":{"@type":"Person","name":"黄注玹"},"address":[{"@type":"PostalAddress","addressCountry":"KR","addressLocality":"Busan","streetAddress":"31 Wachi-ro, Yeongdo-gu"},{"@type":"PostalAddress","addressCountry":"JP","addressLocality":"東京都港区赤坂","streetAddress":"赤坂光和ビル 5F"}]}</script>
+<link rel="stylesheet" href="../css/style.css?v=9">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"PLAYUS Co., Ltd.","alternateName":"PLAYUS","url":"https://playusofficial.github.io/playus/","email":"playusofficial@gmail.com","sameAs":["https://www.youtube.com/@ai.playus"],"founder":{"@type":"Person","name":"黄注玹"},"address":[{"@type":"PostalAddress","addressCountry":"KR","addressLocality":"Busan","streetAddress":"31 Wachi-ro, Yeongdo-gu"},{"@type":"PostalAddress","addressCountry":"JP","addressLocality":"東京都港区赤坂","streetAddress":"赤坂光和ビル 5F"}]}</script>
 </head>
 <body data-view="home">
 <a class="skip" href="#home-main">本文へ移動</a>
@@ -28,6 +28,7 @@
   <nav aria-label="事業を選ぶ">
     <a href="#retail" data-nav="retail">流通<span class="w">事業</span></a>
     <a href="#content" data-nav="content">コンテンツ<span class="w">事業</span></a>
+    <a class="tourl" href="rooms.html">ミニチュアマップ</a>
     <button type="button" data-contact="">お問い合わせ</button>
     <a class="lang" href="../" data-lang="../index.html" lang="ko" hreflang="ko">한국어</a>
   </nav>
@@ -37,14 +38,41 @@
 
   
   <main class="view home" id="view-home">
+    <section class="home-top" id="home-top">
     <h1 class="sr" id="home-main" tabindex="-1">PLAYUS</h1>
     <canvas class="stage3d" id="mini-home" aria-hidden="true"></canvas>
     <div class="still" aria-hidden="true"><img src="../assets/img/mini-popup.webp" alt=""><img src="../assets/img/mini-studio.webp" alt=""></div>
     <div class="doors" id="doors">
-      <a class="door door-l" href="#retail"><strong>流通事業</strong><span>PLAYUS JAPAN、COSS BEAUTY</span><small>日本での流通、ポップアップ</small></a>
-      <a class="door door-r" href="#content"><strong>コンテンツ事業</strong><span>PLAYUS AI STUDIO</span><small>映画、アニメーション、広告の制作</small></a>
+      <a class="door door-l" href="#retail"><strong>流通事業</strong><span>日本でのポップアップ、ブランド流通</span></a>
+      <a class="door door-r" href="#content"><strong>コンテンツ事業</strong><span>映画、アニメーション、広告の制作</span></a>
     </div>
     <div class="home-now" id="home-now"></div>
+    <button class="more" type="button" id="more">会社紹介</button>
+    </section>
+
+    
+    <section class="intro" id="intro" aria-label="会社紹介">
+      <div class="intro-pin">
+        <canvas id="intro-cv" aria-hidden="true"></canvas>
+        <ol class="beats">
+          <li><h2>流通とコンテンツを<br>ともに手がける会社</h2><p>PLAYUSはブランドを市場に届け、物語を映像にします。</p></li>
+          <li><h2>釜山と東京で<br>ブランドをつなぐ</h2><p>二つのオフィスが一つのチームとなり、輸入と流通、ポップアップ、オンライン発売を進めます。</p></li>
+          <li><h2>撮影とAIで<br>物語をスクリーンへ</h2><p>映画、アニメーション、広告を、企画からポストプロダクションまで制作します。</p></li>
+          <li><h2>つくり方まで<br>伝える</h2><p>YouTube講義、大学の授業、電子書籍で制作ノウハウを公開しています。</p></li>
+          <li><h2>世界中の想像を<br>コンテンツに</h2><p>そして、よいブランドを新しい市場へ。それがPLAYUSの仕事です。</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="road" id="road" aria-labelledby="road-h">
+      <h2 id="road-h">2027 ロードマップ</h2>
+      <div class="lanes" id="lanes"></div>
+    </section>
+
+    <section class="tour" aria-labelledby="tour-h">
+      <a href="rooms.html"><img loading="lazy" src="../assets/img/rooms.webp" alt=""><span><h2 id="tour-h">ミニチュアマップ</h2><p>PLAYUSの仕事を、十五の部屋でご覧ください。</p><b class="btn">見てまわる</b></span></a>
+    </section>
+    <footer class="foot"></footer>
   </main>
 
   
@@ -52,7 +80,7 @@
     <section class="r-hero">
       <div class="r-hero-text">
         <h1 tabindex="-1">日本市場進出の<br>パートナー</h1>
-        <p>PLAYUS JAPANが輸入・流通と市場展開、マーケティングを、COSS BEAUTYがポップアップの運営を担います。</p>
+        <p>ポップアップの企画運営から届出の手配、販路への出店まで、全工程を代行します。会場・売場をお持ちの企業さまのご相談も承ります。</p>
         <div class="acts">
           <button class="btn" type="button" data-contact="popup">ポップアップの相談</button>
           <button class="btn line" type="button" data-contact="japan">流通・お取り扱いの相談</button>
@@ -62,28 +90,17 @@
       <img class="still-one" src="../assets/img/mini-popup.webp" alt="">
     </section>
 
-    <section class="two" aria-labelledby="jobs-h">
-      <h2 id="jobs-h">流通ブランド</h2>
+    <section class="trio" aria-labelledby="jobs-h">
+      <h2 id="jobs-h">事業領域</h2>
       <div>
-        <article>
-          <img loading="lazy" src="../assets/img/mini-cargo.webp" alt="">
-          <h3><span class="lock"><svg viewBox="0 3 887 115" role="img" aria-label="PLAYUS"><use href="#plogo"/></svg><b>JAPAN</b></span></h3>
-          <p>日本国内のブランド流通事業です。国内外ブランドの輸入と流通、立ち上げからマーケティング、広告制作までを担います。</p>
-          <ul><li>国内外ブランドの輸入・流通</li><li>日本での立ち上げ、届出の手配</li><li>オンライン・店頭の販路開拓</li><li>マーケティング、広告制作</li></ul>
-          <button class="btn" type="button" data-contact="japan">流通・お取り扱いの相談</button>
-        </article>
-        <article>
-          <img loading="lazy" src="../assets/img/mini-coss.webp" alt="">
-          <h3><span class="lock"><img src="../assets/partners/cossbeauty.webp" alt="COSS BEAUTY"></span></h3>
-          <p>ポップアップストアの流通プラットフォームです。韓国ブランドの日本でのポップアップと、日本ブランドの韓国での立ち上げを企画・運営します。</p>
-          <ul><li>ポップアップの企画・施工・運営</li><li>日本ブランドの韓国展開</li><li>出店、販売代行</li><li>立ち上げ・流通コンサルティング</li></ul>
-          <button class="btn" type="button" data-contact="popup">ポップアップの相談</button>
-        </article>
+        <article><div class="pic"><img loading="lazy" src="../assets/img/mini-booth.webp" alt=""></div><h3>ポップアップの企画運営</h3><p>会場の調整と施工、販売・通訳スタッフ、精算まで、現場運営を統括します。</p></article>
+        <article><div class="pic"><img loading="lazy" src="../assets/img/mini-desk.webp" alt=""></div><h3>日本進出エージェント</h3><p>化粧品の届出手配、日本語ラベル、価格と販路の戦略を設計します。</p></article>
+        <article><div class="pic"><img loading="lazy" src="../assets/img/mini-truck.webp" alt=""></div><h3>オンライン・オフライン流通</h3><p>ECモール、バラエティショップ、ドラッグストアへの出店を調整し、物流を手配します。</p></article>
       </div>
     </section>
 
     <section class="next" id="next-r" aria-labelledby="next-rh">
-      <div class="next-h"><h2 id="next-rh">PLAYUS JAPAN<br>2027 プロジェクト</h2><p>流通網と映像制作力を組み合わせ、海外ブランドの日本市場への定着を支援します。</p></div>
+      <div class="next-h"><h2 id="next-rh">2027 日本進出プロジェクト</h2><p>流通網と映像制作力を組み合わせ、海外ブランドの日本市場への定着を支援します。</p></div>
       <canvas class="stage3d" id="mini-next-r" aria-hidden="true"></canvas>
       <ol class="next-l" style="--n:2">
           <li class="on"><button type="button" data-stage="0" aria-pressed="true">欧州ブランドの日本進出</button>
@@ -96,7 +113,7 @@
     <section class="map" id="map-r" aria-labelledby="places-h">
       <canvas class="stage3d" id="mini-map" aria-hidden="true"></canvas>
       <div class="map-l">
-        <h2 id="places-h">COSS BEAUTY<br>ポップアップ運営実績</h2>
+        <h2 id="places-h">ポップアップ運営実績</h2>
         <ol id="records"></ol>
       </div>
       <figure class="map-p" id="map-p" hidden><img alt=""></figure>
@@ -132,13 +149,12 @@
       <canvas id="wipe-cv" role="img" aria-label="撮影素材がワイヤーフレームを経て完成映像に変わる比較映像"></canvas>
       <p class="wl wl-a" aria-hidden="true">撮影素材</p><p class="wl wl-b" aria-hidden="true">完成映像</p>
       <div class="c-hero-text">
-        <p class="lockline"><span class="lock"><svg viewBox="0 3 887 115" role="img" aria-label="PLAYUS"><use href="#plogo"/></svg><b>AI STUDIO</b></span></p>
         <h1 tabindex="-1">撮影した演技の上に<br>世界を構築する</h1>
-        <p>PLAYUS AI STUDIOは、実写撮影、AIバーチャルプロダクション、ポストプロダクションを一つのパイプラインで運用する、映画・アニメーション制作スタジオです。</p>
+        <p>実写撮影、AIバーチャルプロダクション、ポストプロダクションを一つのパイプラインで運用する、映画・アニメーション制作スタジオです。</p>
         <div class="acts" role="group" aria-label="シーンを選ぶ">
           <button class="btn chip" type="button" data-shot="crowd" aria-pressed="true">群衆VFX</button>
           <button class="btn chip" type="button" data-shot="car" aria-pressed="false">カーアクション</button>
-          <button class="btn chip" type="button" data-shot="boom" aria-pressed="false">爆破VFX</button>
+          <button class="btn chip" type="button" data-shot="blast" aria-pressed="false">爆破VFX</button>
           <button class="btn chip" type="button" data-shot="wire" aria-pressed="false">高所アクション</button>
         </div>
       </div>
@@ -152,16 +168,20 @@
         <ol class="hall-track">
           <li><video muted loop playsinline preload="none" poster="../assets/img/render-title.webp" data-src="../assets/video/render-loop.mp4" aria-label="RENDERの映像"></video>
             <div class="hall-text"><h3>RENDER</h3><p class="fact">短編映画、2026年</p><p>自分自身を探すAI俳優の記録を描いた、ドキュメンタリー形式の短編です。</p><p class="won">2026 済州AI国際フィルムフェスティバル 一般コンペティション部門 最優秀賞</p></div></li>
+          <li><video muted loop playsinline preload="none" poster="../assets/video/paris-loop.jpg" data-src="../assets/video/paris-loop.mp4" aria-label="リレームービー、パリの映像"></video>
+            <div class="hall-text"><h3>リレームービー、パリ</h3><p class="fact">シネマティック短編、2025年</p><p>パリの街角とカフェから始まる、二人の物語です。俳優から空間まで、AIで演出しました。</p></div></li>
           <li><video muted loop playsinline preload="none" poster="../assets/img/coffee-shop.webp" data-src="../assets/video/coffee-loop.mp4" aria-label="コーヒー神功の映像"></video>
             <div class="hall-text"><h3>コーヒー神功</h3><p class="fact">アニメーション、25分、2026年、K-Dragon共同制作</p><p>釜山・影島を舞台にしたコーヒー武侠コメディです。</p><p class="won">ニューヨーク国際AI映画祭 ファイナリスト</p></div></li>
+          <li><video muted loop playsinline preload="none" poster="../assets/video/ufo-loop.jpg" data-src="../assets/video/ufo-loop.mp4" aria-label="UFO American Uncleの映像"></video>
+            <div class="hall-text"><h3>UFO American Uncle</h3><p class="fact">SF短編、2025年</p><p>荒野を走るトラックの上に、空飛ぶ円盤が現れます。大規模なシーンをAIで実現しました。</p></div></li>
           <li><video muted loop playsinline preload="none" poster="../assets/video/santa-loop.jpg" data-src="../assets/video/santa-loop.mp4" aria-label="小さなサンタのひみつの配達の映像"></video>
             <div class="hall-text"><h3>小さなサンタのひみつの配達</h3><p class="fact">短編アニメーション、2026年</p><p>自分の手で届けたい贈り物をのせて、夜空へ飛び立つオリビアの物語です。</p></div></li>
           <li><video muted loop playsinline preload="none" poster="../assets/video/airline-loop.jpg" data-src="../assets/video/airline-loop.mp4" aria-label="BONAFIDE Airlineの映像"></video>
             <div class="hall-text"><h3>BONAFIDE Airline</h3><p class="fact">ブランドフィルム、2025年</p><p>架空の航空会社を舞台に、製品体験を設計したグローバルキャンペーンです。</p></div></li>
+          <li><video muted loop playsinline preload="none" poster="../assets/video/reaper-loop.jpg" data-src="../assets/video/reaper-loop.mp4" aria-label="死神の映像"></video>
+            <div class="hall-text"><h3>死神</h3><p class="fact">ファンタジー短編、2025年</p><p>霧の川辺で舟を待つ死神を描いた、韓国ならではのファンタジーです。</p></div></li>
           <li><video muted loop playsinline preload="none" poster="../assets/video/cgi-loop.jpg" data-src="../assets/video/cgi-loop.mp4" aria-label="BONAFIDE in the Cityの映像"></video>
             <div class="hall-text"><h3>BONAFIDE in the City</h3><p class="fact">3D合成広告、2024年</p><p>ニューヨークと新宿の実写背景に、3Dの製品を合成しました。</p></div></li>
-          <li><video muted loop playsinline preload="none" poster="../assets/video/cele-loop.jpg" data-src="../assets/video/cele-loop.mp4" aria-label="CELESTYNの映像"></video>
-            <div class="hall-text"><h3>CELESTYN</h3><p class="fact">製品広告、2025年</p><p>製品カットからモデルの演出まで、AIで制作した化粧品広告です。</p></div></li>
         </ol>
       </div>
     </section>
@@ -169,7 +189,7 @@
     <section class="line" id="line" aria-labelledby="line-h">
       <div class="line-pin">
         <canvas class="stage3d" id="mini-line" aria-hidden="true"></canvas>
-        <div class="line-head"><h2 id="line-h">PLAYUS<br>AI STUDIO</h2><p>ボリュメトリックスタジオに代わる選択肢。企画、撮影、ポストプロダクションを一つのサイクルで運営します。絵コンテ、キービジュアル、編集版の各段階で、お客さまの確認をいただきます。</p></div>
+        <div class="line-head"><h2 id="line-h">AIプロダクション<br>スタジオ</h2><p>ボリュメトリックスタジオに代わる選択肢。企画、撮影、ポストプロダクションを一つのサイクルで運営します。絵コンテ、キービジュアル、編集版の各段階で、お客さまの確認をいただきます。</p></div>
         <ol class="line-steps">
           <li><img loading="lazy" src="../assets/img/mini-writers.webp" alt=""><h3>企画・プリプロダクション</h3><p>シナリオ、コンセプトデザイン、絵コンテ、プリビズ</p></li>
           <li><img loading="lazy" src="../assets/img/mini-studio.webp" alt=""><h3>撮影</h3><p>俳優の実写撮影、パフォーマンス撮影、スタジオセット</p></li>
@@ -180,11 +200,11 @@
     </section>
 
     <section class="next" id="next-c" aria-labelledby="next-ch">
-      <div class="next-h"><h2 id="next-ch">PLAYUS AI STUDIO<br>2027 ラインアップ</h2><p>劇場、配信、SNSまでを一つのAI制作パイプラインでつなぎます。企画段階からご一緒いただけるパートナーを求めています。</p></div>
+      <div class="next-h"><h2 id="next-ch">2027 制作ラインアップ</h2><p>劇場、配信、SNSまでを一つのAI制作パイプラインでつなぎます。企画段階からご一緒いただけるパートナーを求めています。</p></div>
       <canvas class="stage3d" id="mini-next-c" aria-hidden="true"></canvas>
       <ol class="next-l" style="--n:4">
           <li class="on"><button type="button" data-stage="0" aria-pressed="true">劇場公開の長編映画</button>
-            <div class="next-t"><img loading="lazy" src="../assets/img/mini-cinema.webp" alt=""><p>ホラーとSFの長編を、劇場公開を目標に準備しています。ハリウッドの制作会社と企画中で、俳優の実写撮影とスタジオセットを基盤に制作します。</p><button class="go" type="button" data-contact="coprod">共同制作・出資の相談</button></div></li>
+            <div class="next-t"><img loading="lazy" src="../assets/img/mini-cinema.webp" alt=""><p>ホラーとサイバーパンク、長編2本を2027年の公開目標で準備しています。ハリウッドの制作会社と企画中で、俳優の実写撮影とスタジオセットを基盤に制作します。</p><button class="go" type="button" data-contact="coprod">共同制作・出資の相談</button></div></li>
           <li><button type="button" data-stage="1" aria-pressed="false">AIインフルエンサーのショート動画</button>
             <div class="next-t"><img loading="lazy" src="../assets/img/mini-creator.webp" alt=""><p>2027年、自社AIインフルエンサーとリールの自動化制作ラインを稼働させます。ブランドのキャンペーンに合わせたショート動画を、安定した品質で継続的に供給します。</p><button class="go" type="button" data-contact="short">ブランド協業の相談</button></div></li>
           <li><button type="button" data-stage="2" aria-pressed="false">ショートドラマ</button>
@@ -213,6 +233,26 @@
       </div>
     </section>
 
+    <section class="edu" id="edu" aria-labelledby="edu-h">
+      <div class="edu-top">
+        <div class="edu-text">
+          <h2 id="edu-h">教育事業</h2>
+          <p>現場で使うAI映像制作の手順を、講義と書籍で伝えます。企業、機関、学校の目的とレベルに合わせて構成します。</p>
+          <button class="btn" type="button" data-contact="edu">講義・研修の相談</button>
+        </div>
+        <canvas class="stage3d" id="mini-edu" aria-hidden="true"></canvas>
+        <img class="still-one" loading="lazy" src="../assets/img/mini-klass.webp" alt="">
+      </div>
+      <div class="edu-l">
+        <article><h3>YouTube講義</h3><p>AI.PLAYUSチャンネルで、AI画像・映像の制作や短編映画のつくり方を無料で公開しています（韓国語）。</p><a class="go" href="https://www.youtube.com/@ai.playus" target="_blank" rel="noopener">チャンネルを見る</a></article>
+        <article><h3>企業・機関・大学での講義</h3><p>東西大学で兼任教授を務める代表が直接講義します。特別講義から実習まで対応します。</p><button class="go" type="button" data-contact="edu">講義を依頼する</button></article>
+      </div>
+      <article class="book">
+        <div class="book-3d" aria-hidden="true"><div class="book-in"><div class="book-f"><i>AI.PLAYUS</i><strong>AIでつくる<br>アニメーション</strong><video muted loop playsinline preload="none" poster="../assets/img/coffee-shop.webp" data-play="assets/video/coffee-loop.mp4"></video><em>著 黄注玹</em></div><div class="book-s">AIでつくるアニメーション</div><div class="book-p"></div></div></div>
+        <div><p class="fact">電子書籍、制作中</p><h3>AIでつくるアニメーション</h3><p>はじめての方が3〜5分のアニメーションを一本完成させるための実習書です。本の中で見本の映像を再生しながら進められます。</p><ul><li>キャラクターと声の一貫性を保つ方法</li><li>プロンプト設計から編集までの実際の制作手順</li><li>ドラマ、ファンタジー、SFの作例</li></ul><button class="btn" type="button" data-contact="edu" data-about="電子書籍の刊行のお知らせ">刊行のお知らせを受け取る</button></div>
+      </article>
+    </section>
+
     <section class="awards" aria-labelledby="awards-h">
       <h2 id="awards-h">受賞・上映</h2>
       <div class="table-wrap"><table>
@@ -239,6 +279,7 @@
         <button type="button" data-contact="short"><strong>AIインフルエンサー・ショートドラマ</strong><span>リールの定期制作、縦型シリーズ、ブランド協業</span><i>相談する</i></button>
         <button type="button" data-contact="event"><strong>展示・イベント</strong><span>国内外のイベント企画、空間演出、運営代行</span><i>相談する</i></button>
         <button type="button" data-contact="coprod"><strong>共同制作・出資</strong><span>長編映画とオリジナルIPの共同開発</span><i>相談する</i></button>
+        <button type="button" data-contact="edu"><strong>講義・教育</strong><span>企業・機関・大学での特別講義、AI映像制作の実習</span><i>相談する</i></button>
         <button type="button" data-contact="consult"><strong>制作コンサルティング</strong><span>AI制作パイプラインの導入と実務アドバイス</span><i>相談する</i></button>
       </div>
     </section>
@@ -274,9 +315,10 @@
 
 <noscript><style>.view{position:static!important;display:block!important;height:auto!important}</style></noscript>
 <script>document.write('<script src="../data/site-data.js?t=' + Math.floor(Date.now() / 60000) + '"><\/script>')</script>
-<script src="../js/mini.js?v=8"></script>
-<script src="../js/wipe.js?v=8"></script>
-<script src="../js/hall.js?v=8"></script>
-<script src="../js/main.js?v=8"></script>
+<script src="../js/mini.js?v=9"></script>
+<script src="../js/wipe.js?v=9"></script>
+<script src="../js/hall.js?v=9"></script>
+<script src="../js/intro.js?v=9"></script>
+<script src="../js/main.js?v=9"></script>
 </body>
 </html>
