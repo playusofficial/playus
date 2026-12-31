@@ -149,8 +149,8 @@
   }
   function openContent() {
     if (minis.line !== undefined) return; minis.line = null;
-    const wipe = new Wipe($('#wipe'), $('#wipe-cv'), $('#wipe-in'), REDUCED); wipe.set(BASE + 'assets/video/vfx-crowd.mp4');
-    $$('[data-shot]').forEach(b => b.addEventListener('click', () => { $$('[data-shot]').forEach(c => c.setAttribute('aria-pressed', c === b)); wipe.set(BASE + 'assets/video/vfx-' + b.dataset.shot + '.mp4'); }));
+    const wipe = new Wipe($('#wipe'), $('#wipe-cv'), $('#wipe-in'), REDUCED); wipe.set(BASE + 'assets/video/vfx-crowd.mp4', 2.15);
+    $$('[data-shot]').forEach(b => b.addEventListener('click', () => { $$('[data-shot]').forEach(c => c.setAttribute('aria-pressed', c === b)); wipe.set(BASE + 'assets/video/vfx-' + b.dataset.shot + '.mp4', b.dataset.shot === 'crowd' ? 2.15 : 0); }));
     const line = $('#line'), V = views.content, steps = $$('.line-steps li'); let L = null, E = null;
     const near = new IntersectionObserver(e => { if (!e[0].isIntersecting) return; near.disconnect(); if (REDUCED) { line.classList.add('no3d'); $('#view-content .event').classList.add('no3d'); return; }
       L = mini('line', 'mini-line', { sets: ['writers', 'studio', 'world', 'post'].map((n, i) => ({ name: n, x: i * 9.6, y: (i % 2) * 1.2 })), cam: { pitch: .4, yaw: .3, dist: 15, tx: 0, ty: 0, tz: .7, fov: 26 }, layout(m, w, h) { both(m, { dist: fit(m.cam, w, h, w < 761 ? 6.1 : w < 1001 ? 6.6 : 9.2, w < 761 ? 6 : 5.9) }); m.cam.oy = m.goal.oy = w < 761 ? .04 : w < 1001 ? .02 : .1; m.cam.ox = m.goal.ox = w < 1001 ? 0 : .22; } });

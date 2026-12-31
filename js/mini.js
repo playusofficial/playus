@@ -22,7 +22,7 @@
   const dec = (s, T) => { const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return new T(u.buffer); };
   const loads = {};
   const script = src => loads[src] || (loads[src] = new Promise((ok, no) => { const c = document.createElement('script'); c.src = src; c.onload = ok; c.onerror = no; document.head.append(c); }));
-  MINI.load = n => script(MINI.base + 'assets/mini/' + n + '.js?v=10');
+  MINI.load = n => script(MINI.base + 'assets/mini/' + n + '.js?v=12');
   const COLS = 3, ROWS = 4;
 
   /* 모든 화면이 함께 쓰는 포트폴리오 영상 한 개 */
