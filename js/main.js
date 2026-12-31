@@ -135,7 +135,7 @@
   /* 쇼윈도: 고른 영상 창이 넓어짐 */
   function openWins() {
     const box = $('#wins'), V = views.retail, L = $$('ol>li', box); let auto = !REDUCED, clock = 0, cur = 0, vis = false;
-    const play = () => L.forEach((l, i) => { const v = $('video', l), on = vis && !REDUCED && (i === cur || innerWidth > 760); if (on) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else if (v.src) v.pause(); });
+    const play = () => L.forEach((l, i) => { const v = $('video', l), on = vis && !REDUCED && i === cur; if (on) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else if (v.src) v.pause(); });
     const pick = (i, by) => { cur = i; L.forEach((l, k) => { l.classList.toggle('on', k === i); $('button', l).setAttribute('aria-pressed', k === i); }); if (by && innerWidth <= 760) $('ol', box).scrollTo({ left: L[i].offsetLeft - 20, behavior: 'smooth' }); play(); };
     L.forEach((l, i) => { const b = $('button', l); b.addEventListener('click', () => { auto = false; pick(i, true); }); if (FINE) b.addEventListener('pointerenter', () => { auto = false; pick(i); }); });
     let st = 0; $('ol', box).addEventListener('scroll', () => { if (innerWidth > 760) return; clearTimeout(st); st = setTimeout(() => { const o = $('ol', box), m = o.scrollLeft + o.clientWidth / 2; let b = 0, d = 1e9; L.forEach((l, i) => { const q = Math.abs(l.offsetLeft + l.offsetWidth / 2 - m); if (q < d) { d = q; b = i; } }); if (b !== cur) pick(b); }, 90); }, { passive: true });
