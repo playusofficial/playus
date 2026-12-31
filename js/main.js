@@ -41,7 +41,7 @@
   ['retail', 'content'].forEach(k => { const box = el('div', 'now-' + k); $('#home-now').append(box); live.filter(n => n.home && n.area === k).slice(0, 2).forEach(n => { const a = el('a'); a.href = '#' + n.area; a.dataset.to = 'open'; a.append(el('b', '', (JA && n.area === 'content' && n.status === '진행 중' ? '進行中' : ST[n.status]) || n.status), el('span', '', n.title)); box.append(a); }); });
   S.records.map(tr).forEach(r => {
     const li = el('li'), f = el('div', 'face');
-    if (r.image) { const i = el('img'); i.src = /^data:/.test(r.image) ? r.image : BASE + r.image; i.onerror = () => i.remove(); i.alt = ''; i.loading = 'lazy'; f.append(i); } else { const b = el('b'), d = String(r.date).split(' ')[0].split('.'); b.append(d[0], el('br'), d[1] || ''); f.append(b); }
+    if (r.image) { const i = el('img'); i.src = /^data:/.test(r.image) ? r.image : BASE + r.image; i.onerror = () => i.remove(); i.onload = () => { f.style.aspectRatio = Math.max(0.6, Math.min(1.5, i.naturalWidth / i.naturalHeight)); }; i.alt = ''; i.loading = 'lazy'; f.append(i); } else { const b = el('b'), d = String(r.date).split(' ')[0].split('.'); b.append(d[0], el('br'), d[1] || ''); f.append(b); }
     const t = el('div', 'hall-text'); t.append(el('h3', '', r.place), el('p', '', r.what), el('p', 'fact', r.date)); li.append(f, t); $('#records').append(li);
   });
   $$('.foot').forEach(f => {

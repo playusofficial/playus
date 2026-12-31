@@ -19,6 +19,16 @@
     mode(t) { this.el.classList.toggle('flat', this.flat); if (t) this.btn.textContent = this.flat ? t.deep : t.flat; if (this.flat) this.items.forEach(i => { i.style.cssText = ''; i.removeAttribute('data-near'); }); }
     kick() { if (!this.raf) this.raf = requestAnimationFrame(() => { this.raf = 0; this.draw(); }); }
     play(on) { this.items.forEach((el, k) => { const v = el.querySelector('video'); if (!v) return; if (on(el, k)) { if (!v.src) v.src = v.dataset.src; if (REDUCED) v.controls = true; else if (v.paused) v.play().catch(() => {}); } else if (v.src && !v.paused) v.pause(); }); }
+    /* 바닥 격자: 큰 면을 늘 다시 칠하지 않도록 선만 가볍게 그림 */
+    ground(w, h, go) {
+      const c = this.floor, g = c.getContext('2d'), k = Math.min(devicePixelRatio || 1, 1.5), P = 1100, hor = h * 0.44, drop = h * 0.42, cell = 240, near = 500, far = 5200;
+      if (c.width !== Math.round(w * k) || c.height !== Math.round(h * k)) { c.width = Math.round(w * k); c.height = Math.round(h * k); }
+      g.setTransform(k, 0, 0, k, 0, 0); g.clearRect(0, 0, w, h); g.lineWidth = 1; const dark = this.el.classList.contains('hall-w'), X = w / 2 - this.mx * 26;
+      const y = z => hor + drop * P / z, G = g.createLinearGradient(0, y(far), 0, y(far) + h * 0.4); G.addColorStop(0, dark ? '#4c4c4c00' : '#a0a0a000'); G.addColorStop(1, dark ? '#4c4c4c' : '#a0a0a0'); g.strokeStyle = G; g.beginPath();
+      for (let z = far - (go % cell); z > near; z -= cell) { const v = Math.round(y(z)) + 0.5; if (v < h) { g.moveTo(0, v); g.lineTo(w, v); } }
+      for (let i = -26; i <= 26; i++) { const x = (i + 0.5) * cell; g.moveTo(X + x * P / far, y(far)); g.lineTo(X + x * P / near, y(near)); }
+      g.stroke();
+    }
     draw() {
       if (!this.el.offsetHeight) { this.play(() => false); return; }
       if (this.flat) { const h = this.view.clientHeight; this.play(el => { const r = el.getBoundingClientRect(); return r.top < h * 0.8 && r.bottom > h * 0.2; }); return; }
@@ -37,7 +47,7 @@
         el.toggleAttribute('data-near', Math.abs(d) < 0.42);
       });
       this.play((el, k) => Math.abs(k - this.cam) < 0.5 && top > -vh * 0.6 && top < len + vh * 0.6);
-      this.floor.style.backgroundPositionY = (this.cam * gap * 0.55).toFixed(1) + 'px';
+      this.ground(vw, vh, this.cam * gap * 0.55);
       if (Math.abs(want - this.cam) > 0.0008 || Math.abs(this.tm - this.mx) > 0.004) this.kick();
     }
   }
