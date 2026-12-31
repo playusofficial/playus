@@ -29,7 +29,7 @@ ul,ol{list-style:none;padding:0}
 .solid .bar nav [aria-current],.solid .bar nav>*:hover{border-bottom-color:currentColor}
 .bar-logo{font-weight:900;font-size:24px;letter-spacing:-.04em}
 [data-view=home] .bar-logo{visibility:hidden}
-.bar nav{display:flex;gap:clamp(16px,2.6vw,40px);font-weight:600}
+.bar nav{white-space:nowrap;display:flex;gap:clamp(16px,2.6vw,40px);font-weight:600}
 .bar nav>*{border-bottom:2px solid transparent}
 .bar nav [aria-current],.bar nav>*:hover{border-bottom-color:#fff}
 
@@ -75,7 +75,7 @@ ul,ol{list-style:none;padding:0}
 .home-now{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:0 32px;font-size:15px}
 .home-now a{text-decoration:none;display:flex;gap:9px}
 .home-now a:hover span{text-decoration:underline;text-underline-offset:4px}
-.home-now b{font-weight:600;color:#5a5a5a}
+.home-now b{white-space:nowrap;font-weight:600;color:#5a5a5a}
 .for-touch{display:none}
 @media (hover:none){.for-touch{display:inline}.for-mouse{display:none}}
 
@@ -227,7 +227,8 @@ ul,ol{list-style:none;padding:0}
   body{font-size:16px}
   .bar{padding:12px var(--pad)}.bar-logo{font-size:21px}.bar nav{gap:15px;font-size:15px}
   [data-view=home] .bar-logo{display:none}[data-view=home] .bar{justify-content:flex-end}
-  .home{overflow:hidden auto}
+  .home{overflow:hidden auto;grid-template-rows:minmax(max-content,1fr) auto}
+  .book-wrap{min-height:max-content}
   .wordmark{font-size:24.4vw;inset:64px 0 auto}
   .book-wrap{padding-top:calc(64px + 19vw)}
   .book{grid-template-columns:1fr;grid-template-rows:1fr 1fr;width:calc(100vw - 2*var(--pad));min-height:520px}
@@ -253,3 +254,30 @@ ul,ol{list-style:none;padding:0}
 @media (max-width:420px){.steps ol{grid-template-columns:1fr}}
 @media (max-height:640px) and (min-width:761px){.home{overflow:hidden auto}.book{min-height:320px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+
+/* ── 파트너 로고: 평소엔 흑백, 가리키면 제 색 ── */
+.partners ul{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));margin-top:clamp(28px,4vw,56px);border-top:1px solid #bbb;border-left:1px solid #bbb;background:#fff;color:#000}
+.partners li{display:grid;place-items:center;min-height:clamp(120px,13vw,190px);padding:20px;border-right:1px solid #bbb;border-bottom:1px solid #bbb;text-align:center}
+.partners img{height:auto;max-width:78%;filter:grayscale(1) invert(1) brightness(1.7) invert(1);transition:filter .3s}
+.partners li:hover img{filter:none}
+.partners b{font-weight:900;font-size:24px;letter-spacing:-.03em}
+.adm{margin-left:18px;color:#7a7a7a;text-decoration:none}
+.content .adm{color:#9a9a9a}
+.preview{position:fixed;z-index:70;left:50%;bottom:16px;transform:translateX(-50%);background:#000;color:#fff;border:2px solid #fff;padding:10px 18px;font-weight:600}
+/* 일본어 */
+@font-face{font-family:"PLAYUS JP";font-weight:400;font-display:swap;src:url(../assets/fonts/jp-400.woff2) format("woff2")}
+@font-face{font-family:"PLAYUS JP";font-weight:600;font-display:swap;src:url(../assets/fonts/jp-600.woff2) format("woff2")}
+@font-face{font-family:"PLAYUS JP";font-weight:900;font-display:swap;src:url(../assets/fonts/jp-900.woff2) format("woff2")}
+[lang=ja]{font-family:"PLAYUS JP","Hiragino Sans","Yu Gothic",Meiryo,sans-serif}
+html[lang=ja] body{font-family:"PLAYUS JP","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;word-break:normal;line-break:strict;line-height:1.85}
+html[lang=ja] .wordmark,html[lang=ja] .bar-logo{font-family:Paperlogy,sans-serif}
+html[lang=ja] :is(h1:not(.wordmark),h2,h3){letter-spacing:-.02em;line-height:1.25;word-break:auto-phrase}
+html[lang=ja] .r-hero h1{font-size:clamp(38px,7.2vw,118px);line-height:1.14}
+html[lang=ja] .c-hero h1{font-size:clamp(32px,5.4vw,92px);line-height:1.16}
+html[lang=ja] .page-text strong{font-size:clamp(24px,2.7vw,42px);letter-spacing:-.03em}
+@media (max-width:760px){.bar nav{gap:12px!important;font-size:14px!important}.partners ul{grid-template-columns:1fr 1fr}.partners li{min-height:112px;padding:14px}.partners b{font-size:17px}}
+@media (max-width:360px){.bar nav{gap:9px!important;font-size:13px!important}}
+
+@media (max-width:760px){html[lang=ja] .bar nav .w{display:none}}
+@media (max-width:760px){html[lang=ja] .book{min-height:590px}}
+.btn.line:hover{clip-path:none;background:#000;color:#fff}
