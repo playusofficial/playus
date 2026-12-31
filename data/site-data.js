@@ -104,16 +104,16 @@ window.SITE = {
       "area": "content",
       "status": "진행 중",
       "title": "극장 개봉 AI 장편영화",
-      "when": "기획 중",
+      "when": "2027년 개봉 목표",
       "start": "",
       "end": "",
-      "body": "호러와 SF 장르의 장편을 극장 개봉 목표로 준비하고 있습니다. 공동 제작사와 투자사, 배급사의 제안을 받습니다.",
+      "body": "호러와 사이버펑크 장르의 장편 두 편을 2027년 개봉 목표로 준비하고 있습니다. 공동 제작사와 투자사, 배급사의 제안을 받습니다.",
       "button": "공동 제작 제안",
       "contact": "coprod",
       "ja": {
         "title": "劇場公開を目指すAI長編映画",
-        "when": "企画中",
-        "body": "ホラーとSFの長編を、劇場公開を目標に準備しています。共同制作・出資・配給のご提案を受け付けています。",
+        "when": "2027年公開目標",
+        "body": "ホラーとサイバーパンクの長編2本を、2027年の公開を目標に準備しています。共同制作・出資・配給のご提案を受け付けています。",
         "button": "共同制作の提案"
       }
     },
@@ -172,6 +172,25 @@ window.SITE = {
         "when": "随時",
         "body": "実写撮影に参加する俳優、武術やダンスなど身体表現に強いパフォーマーのプロフィールを受け付けています。",
         "button": "プロフィールを送る"
+      }
+    },
+    {
+      "show": true,
+      "home": false,
+      "area": "content",
+      "status": "준비 중",
+      "title": "전자책 「AI로 만드는 애니메이션」",
+      "when": "제작 중",
+      "start": "",
+      "end": "",
+      "body": "초보자가 3~5분 애니메이션을 완성하는 실습서를 만들고 있습니다. 출간 소식과 단체 교육 문의를 받습니다.",
+      "button": "출간 소식 받기",
+      "contact": "edu",
+      "ja": {
+        "title": "電子書籍「AIでつくるアニメーション」",
+        "when": "制作中",
+        "body": "はじめての方が3〜5分のアニメーションを完成させるための実習書を制作しています。刊行のお知らせや団体研修のご相談を承ります。",
+        "button": "刊行のお知らせを受け取る"
       }
     }
   ],
@@ -237,7 +256,7 @@ window.SITE = {
   "partners": [
     {
       "name": "tvN",
-      "logo": "",
+      "logo": "assets/partners/tvn.webp",
       "area": "content",
       "group": "media",
       "show": true,
@@ -245,7 +264,7 @@ window.SITE = {
     },
     {
       "name": "SBS",
-      "logo": "",
+      "logo": "assets/partners/sbs.webp",
       "area": "content",
       "group": "media",
       "show": true,
@@ -253,7 +272,7 @@ window.SITE = {
     },
     {
       "name": "YTN",
-      "logo": "",
+      "logo": "assets/partners/ytn.webp",
       "area": "content",
       "group": "media",
       "show": true,
@@ -261,7 +280,7 @@ window.SITE = {
     },
     {
       "name": "부산MBC",
-      "logo": "",
+      "logo": "assets/partners/busanmbc.webp",
       "area": "content",
       "group": "media",
       "show": true,
@@ -271,7 +290,7 @@ window.SITE = {
     },
     {
       "name": "홈앤쇼핑",
-      "logo": "",
+      "logo": "assets/partners/hns.webp",
       "area": "content",
       "group": "media",
       "show": true,
@@ -281,7 +300,7 @@ window.SITE = {
     },
     {
       "name": "공영홈쇼핑",
-      "logo": "",
+      "logo": "assets/partners/gongyoung.webp",
       "area": "content",
       "group": "media",
       "show": true,
@@ -331,7 +350,7 @@ window.SITE = {
     },
     {
       "name": "CELESTYN",
-      "logo": "",
+      "logo": "assets/partners/celestyn.webp",
       "area": "content",
       "group": "brand",
       "show": true,
@@ -339,7 +358,7 @@ window.SITE = {
     },
     {
       "name": "ROCKFISH WEATHERWEAR",
-      "logo": "",
+      "logo": "assets/partners/rockfish.webp",
       "area": "content",
       "group": "brand",
       "show": true,
@@ -347,7 +366,7 @@ window.SITE = {
     },
     {
       "name": "노비타",
-      "logo": "",
+      "logo": "assets/partners/novita.webp",
       "area": "content",
       "group": "brand",
       "show": true,
@@ -387,7 +406,7 @@ window.SITE = {
     },
     {
       "name": "해양수산부",
-      "logo": "",
+      "logo": "assets/partners/mof.webp",
       "area": "content",
       "group": "public",
       "show": true,
@@ -397,7 +416,7 @@ window.SITE = {
     },
     {
       "name": "국립중앙박물관",
-      "logo": "",
+      "logo": "assets/partners/museum.webp",
       "area": "content",
       "group": "public",
       "show": true,
@@ -407,7 +426,7 @@ window.SITE = {
     },
     {
       "name": "세계태권도연맹",
-      "logo": "",
+      "logo": "assets/partners/wt.webp",
       "area": "content",
       "group": "public",
       "show": true,
@@ -427,25 +446,35 @@ window.SITE = {
     },
     {
       "name": "HIMALAYA KOREA",
-      "logo": "",
+      "logo": "assets/partners/himalaya.webp",
       "area": "retail",
-      "group": "kbrand",
+      "group": "",
       "show": true,
       "ja": {}
+    },
+    {
+      "name": "자일리톨스톤 XYLITOL STONE",
+      "logo": "assets/partners/xylitol.webp",
+      "area": "retail",
+      "group": "",
+      "show": true,
+      "ja": {
+        "name": "XYLITOL STONE"
+      }
     },
     {
       "name": "R-SPIDER",
       "logo": "assets/partners/rspider.webp",
       "area": "retail",
-      "group": "kbrand",
+      "group": "",
       "show": true,
       "ja": {}
     },
     {
       "name": "CELESTYN",
-      "logo": "",
+      "logo": "assets/partners/celestyn.webp",
       "area": "retail",
-      "group": "kbrand",
+      "group": "",
       "show": true,
       "ja": {}
     },
@@ -453,7 +482,7 @@ window.SITE = {
       "name": "보나파이드 BONAFIDE",
       "logo": "assets/partners/bonafide.webp",
       "area": "retail",
-      "group": "kbrand",
+      "group": "",
       "show": true,
       "ja": {
         "name": "BONAFIDE"
@@ -464,32 +493,32 @@ window.SITE = {
       "logo": "assets/partners/leawi.webp",
       "area": "retail",
       "show": true,
-      "group": "kbrand",
+      "group": "",
       "ja": {
         "name": "leAwi"
       }
     },
     {
       "name": "CATS & SOUP",
-      "logo": "",
+      "logo": "assets/partners/cats.webp",
       "area": "retail",
-      "group": "kbrand",
+      "group": "",
       "show": true,
       "ja": {}
     },
     {
       "name": "IANCELL",
-      "logo": "",
+      "logo": "assets/partners/iancell.webp",
       "area": "retail",
-      "group": "kbrand",
+      "group": "",
       "show": true,
       "ja": {}
     },
     {
       "name": "쁘띠앤",
-      "logo": "",
+      "logo": "assets/partners/petitn.webp",
       "area": "retail",
-      "group": "kbrand",
+      "group": "",
       "show": true,
       "ja": {
         "name": "PetitN"
@@ -497,27 +526,17 @@ window.SITE = {
     },
     {
       "name": "comeinsideme",
-      "logo": "",
+      "logo": "assets/partners/come.webp",
       "area": "retail",
-      "group": "kbrand",
+      "group": "",
       "show": true,
       "ja": {}
     },
     {
-      "name": "수피오",
-      "logo": "",
-      "area": "retail",
-      "group": "kbrand",
-      "show": true,
-      "ja": {
-        "name": "スピオ"
-      }
-    },
-    {
       "name": "ROCKFISH WEATHERWEAR",
-      "logo": "",
+      "logo": "assets/partners/rockfish.webp",
       "area": "retail",
-      "group": "kbrand",
+      "group": "",
       "show": true,
       "ja": {}
     },
@@ -526,7 +545,7 @@ window.SITE = {
       "logo": "assets/partners/dearsister-k.webp",
       "area": "retail",
       "show": false,
-      "group": "kbrand",
+      "group": "",
       "ja": {
         "name": "Dear Sister"
       }
@@ -536,7 +555,7 @@ window.SITE = {
       "logo": "assets/partners/nuvary.webp",
       "area": "retail",
       "show": false,
-      "group": "kbrand",
+      "group": "",
       "ja": {
         "name": "NUVARY"
       }
@@ -546,7 +565,7 @@ window.SITE = {
       "logo": "assets/partners/homare-k.webp",
       "area": "retail",
       "show": true,
-      "group": "jbrand",
+      "group": "",
       "ja": {}
     },
     {
@@ -554,7 +573,7 @@ window.SITE = {
       "logo": "assets/partners/oitomi.webp",
       "area": "retail",
       "show": true,
-      "group": "jbrand",
+      "group": "",
       "ja": {}
     },
     {
@@ -562,14 +581,14 @@ window.SITE = {
       "logo": "assets/partners/tokyolinqs-k.webp",
       "area": "retail",
       "show": true,
-      "group": "jbrand",
+      "group": "",
       "ja": {}
     },
     {
       "name": "Coe.",
       "logo": "",
       "area": "retail",
-      "group": "jbrand",
+      "group": "",
       "show": true,
       "ja": {}
     },
@@ -577,7 +596,7 @@ window.SITE = {
       "name": "남부철기",
       "logo": "",
       "area": "retail",
-      "group": "jbrand",
+      "group": "",
       "show": true,
       "ja": {
         "name": "南部鉄器"
@@ -585,17 +604,17 @@ window.SITE = {
     },
     {
       "name": "ONE FUKUOKA BLDG.",
-      "logo": "",
+      "logo": "assets/partners/onefukuoka.webp",
       "area": "retail",
-      "group": "place",
+      "group": "",
       "show": true,
       "ja": {}
     },
     {
       "name": "시부야 스크램블 스퀘어",
-      "logo": "",
+      "logo": "assets/partners/scramble.webp",
       "area": "retail",
-      "group": "place",
+      "group": "",
       "show": true,
       "ja": {
         "name": "渋谷スクランブルスクエア"
@@ -603,9 +622,9 @@ window.SITE = {
     },
     {
       "name": "시부야 히카리에",
-      "logo": "",
+      "logo": "assets/partners/hikarie.webp",
       "area": "retail",
-      "group": "place",
+      "group": "",
       "show": true,
       "ja": {
         "name": "渋谷ヒカリエ"
@@ -613,9 +632,9 @@ window.SITE = {
     },
     {
       "name": "도큐백화점",
-      "logo": "",
+      "logo": "assets/partners/tokyu.webp",
       "area": "retail",
-      "group": "place",
+      "group": "",
       "show": true,
       "ja": {
         "name": "東急百貨店"
@@ -623,35 +642,171 @@ window.SITE = {
     },
     {
       "name": "P.ARK",
-      "logo": "",
+      "logo": "assets/partners/park.webp",
       "area": "retail",
-      "group": "place",
+      "group": "",
       "show": true,
       "ja": {}
     }
   ],
   "contactTypes": {
-    "popup": "COSS BEAUTY 팝업 참여",
-    "japan": "PLAYUS JAPAN 일본 유통·진출",
+    "popup": "일본 팝업 참여",
+    "japan": "일본 유통·진출",
     "film": "영화·애니메이션 제작",
     "ad": "광고·기업 영상",
     "short": "AI 인플루언서·숏드라마",
     "event": "전시·이벤트 기획·대행",
+    "edu": "강의·교육·전자책",
     "coprod": "공동 제작·투자",
     "consult": "제작 컨설팅",
     "cast": "배우·스태프 지원",
     "etc": "그 밖의 문의"
   },
   "contactTypesJa": {
-    "popup": "COSS BEAUTY ポップアップ出店・会場",
-    "japan": "PLAYUS JAPAN 日本での流通・販売",
+    "popup": "ポップアップ出店・会場",
+    "japan": "日本での流通・販売",
     "film": "映画・アニメ制作",
     "ad": "広告・企業映像",
     "short": "AIインフルエンサー・ショートドラマ",
     "event": "展示・イベントの企画運営",
+    "edu": "講義・教育・電子書籍",
     "coprod": "共同制作・出資",
     "consult": "制作コンサルティング",
     "cast": "俳優・スタッフ応募",
     "etc": "その他"
-  }
+  },
+  "roadmap": [
+    {
+      "show": true,
+      "area": "retail",
+      "when": "1월",
+      "title": "후쿠오카 ONE FUKUOKA BLDG. 팝업",
+      "body": "",
+      "ja": {
+        "when": "1月",
+        "title": "福岡 ONE FUKUOKA BLDG. ポップアップ",
+        "body": ""
+      }
+    },
+    {
+      "show": true,
+      "area": "retail",
+      "when": "3월",
+      "title": "시부야 미야시타 파크 팝업",
+      "body": "",
+      "ja": {
+        "when": "3月",
+        "title": "渋谷 MIYASHITA PARK ポップアップ",
+        "body": ""
+      }
+    },
+    {
+      "show": true,
+      "area": "retail",
+      "when": "2027년",
+      "title": "히말라야 제품 일본 온라인 런칭",
+      "body": "",
+      "ja": {
+        "when": "2027年",
+        "title": "ヒマラヤ製品の日本オンライン発売",
+        "body": ""
+      }
+    },
+    {
+      "show": true,
+      "area": "retail",
+      "when": "연중",
+      "title": "유럽 브랜드 일본 진출",
+      "body": "",
+      "ja": {
+        "when": "通年",
+        "title": "欧州ブランドの日本進出",
+        "body": ""
+      }
+    },
+    {
+      "show": true,
+      "area": "content",
+      "when": "개봉 목표",
+      "title": "장편영화 2편, 호러와 사이버펑크",
+      "body": "",
+      "ja": {
+        "when": "公開目標",
+        "title": "長編映画2本、ホラーとサイバーパンク",
+        "body": ""
+      }
+    },
+    {
+      "show": true,
+      "area": "content",
+      "when": "제작 중",
+      "title": "「RENDER」 12분 확장판",
+      "body": "",
+      "ja": {
+        "when": "制作中",
+        "title": "「RENDER」12分の拡張版",
+        "body": ""
+      }
+    },
+    {
+      "show": true,
+      "area": "content",
+      "when": "연중",
+      "title": "AI 인플루언서 릴스, 숏드라마 시리즈",
+      "body": "",
+      "ja": {
+        "when": "通年",
+        "title": "AIインフルエンサーのリール、ショートドラマ",
+        "body": ""
+      }
+    },
+    {
+      "show": true,
+      "area": "content",
+      "when": "기획",
+      "title": "지역을 무대로 한 오리지널 IP",
+      "body": "",
+      "ja": {
+        "when": "企画",
+        "title": "地域を舞台にしたオリジナルIP",
+        "body": ""
+      }
+    },
+    {
+      "show": true,
+      "area": "edu",
+      "when": "연중",
+      "title": "유튜브 강의 채널 AI.PLAYUS",
+      "body": "",
+      "ja": {
+        "when": "通年",
+        "title": "YouTube講義チャンネル AI.PLAYUS",
+        "body": ""
+      }
+    },
+    {
+      "show": true,
+      "area": "edu",
+      "when": "제작 중",
+      "title": "전자책 「AI로 만드는 애니메이션」",
+      "body": "",
+      "ja": {
+        "when": "制作中",
+        "title": "電子書籍「AIでつくるアニメーション」",
+        "body": ""
+      }
+    },
+    {
+      "show": true,
+      "area": "edu",
+      "when": "상시",
+      "title": "기업·기관·대학 AI 제작 교육",
+      "body": "",
+      "ja": {
+        "when": "随時",
+        "title": "企業・機関・大学向けAI制作研修",
+        "body": ""
+      }
+    }
+  ]
 };
