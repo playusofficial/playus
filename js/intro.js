@@ -63,6 +63,7 @@
           }
         }
       }
+      if (p > 2.12 && p < 3.3) { const G = g.createLinearGradient(0, 0, 0, 130), a = cl(p, 2.12, 2.4) * (1 - cl(p, 3.05, 3.3)); G.addColorStop(0, `rgba(0,0,0,${(.82 * a).toFixed(3)})`); G.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = G; g.fillRect(0, 0, w, 130); }
       /* 4. 세 면이 다시 모여 로고로 */
       if (p > 4) { const t = cl(p, 4.02, 4.5), y = cy + Math.sin(this.t * .8) * 6 * t, off = [[TOP, 0, -h * .9, 90], [LEFT, wide ? 0 : -w * .9, wide ? h * .95 : 0, 217], [RIGHT, w * .5, 0, 116]]; off.forEach(([f, dx, dy, c]) => this.poly(this.face(f, cx + dx * (1 - t), y + dy * (1 - t), big), grey(c))); }
     }
