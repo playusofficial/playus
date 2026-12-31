@@ -366,3 +366,4 @@ html[lang=ja] .map-l h2{font-size:clamp(28px,2.9vw,48px)}
 @media (max-width:760px){.two>div{grid-template-columns:minmax(0,1fr);gap:72px}.two ul{grid-template-columns:1fr}.lock{font-size:22px}.lockline{margin-bottom:10px!important}.door small{font-size:14px}}
 .r-hero-text>p{max-width:23em}
 .tall .door small{display:none}
+@media (max-height:860px) and (min-width:761px){.door small{display:none}}
