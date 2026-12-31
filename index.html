@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>플레이어스 PLAYUS | 일본 유통과 AI 영상 제작</title>
+<meta name="description" content="플레이어스는 한국 브랜드의 일본 팝업스토어와 유통을 대행하고, 실제 촬영과 AI를 결합해 영화·애니메이션·광고를 만듭니다. 부산과 도쿄에서 일합니다.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="플레이어스 PLAYUS | 일본 유통과 AI 영상 제작">
+<meta property="og:description" content="브랜드는 일본 매장에, 이야기는 스크린에.">
+<meta property="og:image" content="https://playusofficial.github.io/playus/assets/img/og.jpg">
+<meta property="og:url" content="https://playusofficial.github.io/playus/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://playusofficial.github.io/playus/">
+<meta name="theme-color" content="#ededed">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"주식회사 플레이어스","alternateName":"PLAYUS","url":"https://playusofficial.github.io/playus/","email":"playusofficial@gmail.com","founder":{"@type":"Person","name":"황주현"},"address":[{"@type":"PostalAddress","addressCountry":"KR","addressLocality":"부산광역시 영도구","streetAddress":"와치로 31"},{"@type":"PostalAddress","addressCountry":"JP","addressLocality":"東京都港区赤坂","streetAddress":"赤坂光和ビル 5F"}]}</script>
+</head>
+<body data-view="home">
+<a class="skip" href="#home-main">본문으로 바로가기</a>
+
+<header class="bar">
+  <a class="bar-logo" href="#home" aria-label="플레이어스 첫 화면으로">PLAYUS</a>
+  <nav aria-label="사업 선택">
+    <a href="#retail" data-nav="retail">유통사업</a>
+    <a href="#content" data-nav="content">콘텐츠사업</a>
+    <button type="button" data-contact="">문의하기</button>
+  </nav>
+</header>
+
+<div id="stage">
+
+  <!-- ───────────── 공통 화면 ───────────── -->
+  <main class="view home" id="view-home">
+    <h1 class="wordmark" id="home-main" tabindex="-1" aria-label="플레이어스 PLAYUS">
+      <span aria-hidden="true">P</span><span aria-hidden="true">L</span><span aria-hidden="true">A</span><span aria-hidden="true">Y</span><span aria-hidden="true">U</span><span aria-hidden="true">S</span>
+    </h1>
+
+    <div class="book-wrap">
+      <div class="book" id="book">
+        <a class="page page-l" href="#retail">
+          <span class="page-art"><canvas data-cut data-top="assets/img/gen-popup.webp" data-under="assets/img/city-shibuya.webp" data-top-focus="0.52 0.6" data-under-focus="0.5 0.3" data-demo="1500" aria-hidden="true"></canvas></span>
+          <span class="page-text"><strong>유통사업</strong><span>일본 팝업스토어와 유통 대행</span></span>
+        </a>
+        <a class="page page-r" href="#content">
+          <span class="page-art"><canvas data-cut data-top="assets/video/take-original.jpg" data-under="assets/video/take-tower.jpg" data-top-focus="0.47 0.5" data-under-focus="0.47 0.5" data-demo="2100" aria-hidden="true"></canvas></span>
+          <span class="page-text"><strong>콘텐츠사업</strong><span>AI 영화·애니메이션·광고 제작</span></span>
+        </a>
+      </div>
+    </div>
+
+    <div class="home-foot">
+      <p class="home-line">브랜드는 일본 매장에, 이야기는 스크린에.</p>
+      <p class="home-hint"><span class="for-mouse">이미지 위로 마우스를 빠르게 그어 잘라 보세요</span><span class="for-touch">이미지를 옆으로 그어 잘라 보세요</span></p>
+      <div class="home-now" id="home-now"></div>
+    </div>
+  </main>
+
+  <!-- ───────────── 유통사업 ───────────── -->
+  <main class="view retail" id="view-retail" hidden>
+    <section class="r-hero">
+      <h1 tabindex="-1">한국 브랜드를<br>일본 매대까지</h1>
+      <div class="r-hero-side">
+        <p>일본에서 팔려면 장소, 허가, 언어, 현장 인력이 한꺼번에 필요합니다. 플레이어스가 그 네 가지를 맡고, 브랜드는 제품에 집중합니다.</p>
+        <div class="acts">
+          <button class="btn" type="button" data-contact="popup">팝업 참여 문의</button>
+          <button class="btn line" type="button" data-contact="japan">일본 유통 상담</button>
+        </div>
+      </div>
+      <div class="screen" id="screen" role="img" aria-label="시부야, 긴자, 나카메구로, 우메다, 후쿠오카 거리를 배경으로 만든 셀레스틴 캠페인 이미지">
+        <div class="fold"><img loading="lazy" src="assets/img/city-shibuya-bw.webp" alt=""><img loading="lazy" class="c" src="assets/img/city-shibuya.webp" alt=""><span>시부야</span></div>
+        <div class="fold"><img loading="lazy" src="assets/img/city-ginza-bw.webp" alt=""><img loading="lazy" class="c" src="assets/img/city-ginza.webp" alt=""><span>긴자</span></div>
+        <div class="fold on"><img loading="lazy" src="assets/img/city-nakameguro-bw.webp" alt=""><img loading="lazy" class="c" src="assets/img/city-nakameguro.webp" alt=""><span>나카메구로</span></div>
+        <div class="fold"><img loading="lazy" src="assets/img/city-umeda-bw.webp" alt=""><img loading="lazy" class="c" src="assets/img/city-umeda.webp" alt=""><span>우메다</span></div>
+        <div class="fold"><img loading="lazy" src="assets/img/city-fukuoka-bw.webp" alt=""><img loading="lazy" class="c" src="assets/img/city-fukuoka.webp" alt=""><span>후쿠오카</span></div>
+      </div>
+      <p class="cap">플레이어스가 AI로 제작한 셀레스틴 바쿠치올 캠페인 이미지입니다.</p>
+    </section>
+
+    <section class="jobs" aria-labelledby="jobs-h">
+      <h2 id="jobs-h">일본에서 대신 하는 일</h2>
+
+      <article class="job">
+        <div class="job-art"><canvas data-cut data-top="assets/img/gen-popup.webp" data-under="assets/img/table-1.webp" data-demo-view="1" role="img" aria-label="백화점 팝업 매대. 자르면 실제 코스뷰티 팝업 진열 사진이 보입니다"></canvas>
+        <p class="cap">흑백은 이해를 돕는 생성 이미지, 잘라서 보이는 것은 실제 코스뷰티 진열입니다.</p></div>
+        <div class="job-text">
+          <h3>팝업스토어와 입점</h3>
+          <p>도쿄와 후쿠오카의 백화점, 복합몰 공간을 확보하고 여러 브랜드를 함께 세웁니다. 단독으로 열기 부담스러운 브랜드도 매대 하나부터 시작할 수 있습니다.</p>
+          <ul><li>공간 확보와 백화점 협의</li><li>진열, 세팅, 철거</li><li>현장 판매와 통역 인력</li><li>판매 내역 정리와 정산</li></ul>
+          <button class="btn" type="button" data-contact="popup">팝업 참여 문의</button>
+        </div>
+      </article>
+
+      <article class="job">
+        <div class="job-art"><canvas data-cut data-top="assets/img/gen-label.webp" data-under="assets/img/product-celestyn.webp" data-demo-view="1" role="img" aria-label="허가 서류와 라벨. 자르면 셀레스틴 제품 사진이 보입니다"></canvas></div>
+        <div class="job-text">
+          <h3>일본 진출 에이전트</h3>
+          <p>무엇부터 해야 하는지 정리하고, 허가를 가진 현지 파트너와 함께 판매할 수 있는 상태까지 만듭니다. 광고 영상과 이미지는 플레이어스 콘텐츠팀이 직접 제작합니다.</p>
+          <ul><li>위생허가 등록 진행</li><li>일본어 라벨, POP, 상세페이지</li><li>가격과 채널 전략</li><li>SNS, 인플루언서, 광고 콘텐츠</li></ul>
+          <button class="btn" type="button" data-contact="japan">일본 진출 상담</button>
+        </div>
+      </article>
+
+      <article class="job">
+        <div class="job-art"><canvas data-cut data-top="assets/img/gen-parcel.webp" data-under="assets/img/product-rspider.webp" data-demo-view="1" role="img" aria-label="출고를 기다리는 상자. 자르면 알스파이더 제품 사진이 보입니다"></canvas></div>
+        <div class="job-text">
+          <h3>온라인·오프라인 유통</h3>
+          <p>국내외 브랜드를 일본 온라인몰과 오프라인 매장에 공급합니다. 팝업에서 확인한 반응과 판매 데이터를 다음 입점의 근거로 씁니다.</p>
+          <ul><li>일본 온라인몰 입점과 운영</li><li>버라이어티숍, 드럭스토어 유통 협의</li><li>수출입과 현지 물류 연결</li><li>전시회와 바이어 상담</li></ul>
+          <button class="btn" type="button" data-contact="japan">유통 상담</button>
+        </div>
+      </article>
+    </section>
+
+    <section class="places" aria-labelledby="places-h">
+      <div class="places-head">
+        <h2 id="places-h">매대를 세운 자리</h2>
+        <p>자체 뷰티 플랫폼 코스뷰티(COSSBEAUTY)와 함께 2023년부터 도쿄, 후쿠오카, 부산에서 팝업을 열어 왔습니다.</p>
+      </div>
+      <div class="stand" id="stand">
+        <figure><img loading="lazy" src="assets/img/pop-scramble-bw.webp" alt=""><img loading="lazy" class="c" src="assets/img/pop-scramble.webp" alt="2023년 시부야 스크램블 스퀘어 코스뷰티 팝업 포스터"></figure>
+        <figure><img loading="lazy" src="assets/img/pop-park23-bw.webp" alt=""><img loading="lazy" class="c" src="assets/img/pop-park23.webp" alt="2023년 부산 피아크 코스뷰티 팝업 포스터"></figure>
+        <figure><img loading="lazy" src="assets/img/scramble-building-bw.webp" alt=""><img loading="lazy" class="c" src="assets/img/scramble-building.webp" alt="시부야 스크램블 스퀘어를 배경으로 한 셀레스틴 포스터"></figure>
+        <figure><img loading="lazy" src="assets/img/pop-park24-bw.webp" alt=""><img loading="lazy" class="c" src="assets/img/pop-park24.webp" alt="2024년 프롬 시부야 투 부산 팝업 포스터"></figure>
+        <figure><img loading="lazy" src="assets/img/pop-nakameguro-bw.webp" alt=""><img loading="lazy" class="c" src="assets/img/pop-nakameguro.webp" alt="나카메구로 베케이션 팝업 포스터"></figure>
+      </div>
+      <ol class="records" id="records" reversed></ol>
+    </section>
+
+    <section class="steps" aria-labelledby="steps-h">
+      <h2 id="steps-h">상담부터 정산까지</h2>
+      <ol>
+        <li><h3>조건 협의</h3><p>제품, 희망 시기, 예산을 듣고 맞는 장소와 방식을 제안합니다.</p></li>
+        <li><h3>위생허가</h3><p>화장품은 통상 3주에서 1개월이 걸립니다. 가장 먼저 시작해야 합니다.</p></li>
+        <li><h3>일본어 준비</h3><p>라벨, POP, 제품 소개를 일본 소비자에게 맞게 만듭니다.</p></li>
+        <li><h3>제품 반입</h3><p>수량과 판매가를 확정하고 운송 방법을 정합니다.</p></li>
+        <li><h3>현장 운영</h3><p>세팅, 판매, 통역, 백화점 응대, 철거까지 맡습니다.</p></li>
+        <li><h3>정산과 다음 단계</h3><p>판매 내역을 정리하고 다음 입점이나 유통을 함께 결정합니다.</p></li>
+      </ol>
+    </section>
+
+    <section class="open" aria-labelledby="open-r">
+      <h2 id="open-r">진행 중인 팝업과 모집</h2>
+      <div class="notices" data-notices="retail"></div>
+    </section>
+    <footer class="foot"></footer>
+  </main>
+
+  <!-- ───────────── 콘텐츠사업 ───────────── -->
+  <main class="view content" id="view-content" hidden>
+    <section class="c-hero">
+      <canvas id="take" data-cut data-top="assets/video/take-original.mp4" data-under="assets/video/take-tower.mp4" data-top-focus="0.5 0.5" data-under-focus="0.5 0.5" data-demo-view="1" data-hold="4200" role="img" aria-label="주차장 흰 선 위를 걷는 촬영 원본. 자르면 같은 동작으로 만든 고층 철탑 장면이 보입니다"></canvas>
+      <div class="c-hero-text">
+        <h1 tabindex="-1">주차장에서 찍고<br><span id="take-where">빌딩</span> 위를 걷게 합니다</h1>
+        <p>흑백은 실제 촬영 원본입니다. 화면을 가로질러 자르면 같은 동작으로 만든 완성 장면이 나옵니다.</p>
+        <div class="acts" role="group" aria-label="완성 장면 선택">
+          <button class="btn chip" type="button" data-take="tower" aria-pressed="true">고층 철탑</button>
+          <button class="btn chip" type="button" data-take="cliff" aria-pressed="false">절벽 외줄</button>
+          <button class="btn chip" type="button" id="peel" aria-pressed="false">완성본만 보기</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="ways" aria-labelledby="ways-h">
+      <div class="ways-head">
+        <h2 id="ways-h">AI를 어디까지 쓸지는<br>작품이 정합니다</h2>
+        <p>전부 AI로 만들 수도 있고, 배우와 카메라가 먼저일 수도 있습니다. 예산과 일정, 필요한 연기에 맞춰 방식을 고릅니다.</p>
+      </div>
+      <div class="ways-grid">
+        <article>
+          <canvas data-cut data-top="assets/img/gen-studio.webp" data-under="assets/video/take-cliff.jpg" data-demo-view="1" role="img" aria-label="스튜디오 촬영 현장 이미지. 자르면 AI로 전환한 장면이 보입니다"></canvas>
+          <h3>배우를 찍고 AI로 옮깁니다</h3>
+          <p>배우의 표정과 동작, 카메라 움직임은 실제로 촬영합니다. 배경, 의상, 조명을 AI로 바꿔 큰 세트 없이 큰 장면을 만듭니다.</p>
+        </article>
+        <article>
+          <canvas data-cut data-top="assets/img/mocap-b.webp" data-under="assets/img/anim-a.webp" data-top-focus="0.42 0.5" data-under-focus="0.58 0.5" data-demo-view="1" role="img" aria-label="무술감독의 동작 촬영. 자르면 커피신공 애니메이션 장면이 보입니다"></canvas>
+          <h3>사람의 동작으로 애니메이션을 만듭니다</h3>
+          <p>「커피신공」은 무술감독의 동작과 부산 지역 배우의 목소리, 영도에서 찍은 배경을 애니메이션으로 옮긴 작품입니다.</p>
+        </article>
+        <article>
+          <canvas data-cut data-top="assets/img/render-crew-bw.webp" data-under="assets/img/render-crew.webp" data-demo-view="1" role="img" aria-label="영화 RENDER의 장면"></canvas>
+          <h3>처음부터 끝까지 AI로 만듭니다</h3>
+          <p>「RENDER」는 배우도 현장도 모두 AI로 만든 다큐멘터리 형식의 단편입니다. 촬영이 불가능한 장면도 이야기로 이어집니다.</p>
+        </article>
+      </div>
+      <p class="cap">스튜디오 이미지는 이해를 돕기 위한 생성 이미지입니다.</p>
+    </section>
+
+    <section class="works" aria-labelledby="works-h">
+      <h2 id="works-h">만든 작품</h2>
+
+      <article class="work w-render">
+        <video muted loop playsinline preload="none" poster="assets/img/render-title.webp" data-src="assets/video/render-loop.mp4" aria-label="RENDER 하이라이트"></video>
+        <div class="work-text"><h3>RENDER</h3>
+        <p class="fact">AI 단편영화, 2026</p>
+        <p>프롬프트가 부르는 대로 헬기에서 뛰어내리고 괴수와 싸우던 AI 배우 세라가 어느 날 낯선 요청을 받습니다. “그냥 너 자신이 되어줘.”</p>
+        <p class="won">2026 제주AI국제필름페스티벌 일반 부문 최우수상</p></div>
+      </article>
+
+      <article class="work w-coffee">
+        <video muted loop playsinline preload="none" poster="assets/img/coffee-shop.webp" data-src="assets/video/coffee-loop.mp4" aria-label="커피신공 예고편 장면"></video>
+        <img src="assets/img/coffee-poster.webp" alt="커피신공 포스터" loading="lazy">
+        <div class="work-text"><h3>커피신공</h3>
+        <p class="fact">AI 애니메이션, 25분, 2026</p>
+        <p>부산 영도를 배경으로 한 커피 무협 코미디입니다. 실제 배경 촬영과 무술 동작, 지역 배우의 더빙을 AI 제작 과정에 결합했습니다.</p>
+        <p class="won">뉴욕국제AI영화제 파이널리스트</p></div>
+      </article>
+
+      <article class="work w-kyoto">
+        <img src="assets/img/kyoto-1.webp" alt="기억의 정수 작품. 꽃으로 변환된 초상" loading="lazy">
+        <img src="assets/img/kyoto-2.webp" alt="기억의 정수 작품. 분홍 꽃과 투명한 해골" loading="lazy">
+        <div class="work-text"><h3>기억의 정수</h3>
+        <p class="fact">AI 참여형 미디어아트, 교토, 2025</p>
+        <p>교토 주민 108명의 얼굴을 촬영하고 해골과 꽃으로 변환했습니다. 육체는 사라져도 기억은 남는다는 생각에서 출발한 작업입니다.</p>
+        <p class="won">교토 뉘블랑슈 참여작</p></div>
+      </article>
+
+      <article class="work w-whale">
+        <video muted loop playsinline preload="none" poster="assets/video/whale-loop.jpg" data-src="assets/video/whale-loop.mp4" aria-label="Whale Within 장면"></video>
+        <div class="work-text"><h3>Whale Within</h3>
+        <p class="fact">AI 미디어아트, 2025</p>
+        <p>고래의 눈에서 시작해 깊은 바다로 들어가는 전시용 영상입니다.</p></div>
+      </article>
+    </section>
+
+    <section class="awards" aria-labelledby="awards-h">
+      <h2 id="awards-h">수상과 상영</h2>
+      <div class="table-wrap"><table>
+        <thead class="sr"><tr><th>작품</th><th>기록</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">RENDER</th><td><b>2026 제주AI국제필름페스티벌 일반 부문 최우수상</b>아부다비 알마무라 공식 상영</td></tr>
+          <tr><th scope="row">커피신공</th><td><b>뉴욕국제AI영화제 파이널리스트</b>부산국제어린이영화제 초청 상영<br>부산국제영화제 아시아콘텐츠&amp;필름마켓 특별상영과 관객과의 대화<br>도쿄국제영화제 마켓 특별상영<br>부산국제AI필름페스티벌 특별상영</td></tr>
+          <tr><th scope="row">과자 던지는 소녀</th><td><b>UNIFF 비경쟁부문 본상, 2006</b>황주현 감독 데뷔작, 55분 극영화. 서울극장과 서울애니메이션센터 상영</td></tr>
+        </tbody>
+      </table></div>
+      <p class="who">연출과 제작을 이끄는 황주현 대표는 방송 PD 출신으로, 동서대학교 겸임교수이자 구독자 약 1만 3천 명의 유튜브 채널 AI.PLAYUS 운영자입니다.</p>
+    </section>
+
+    <section class="offers" aria-labelledby="offers-h">
+      <h2 id="offers-h">맡길 수 있는 일</h2>
+      <article><h3>영화·애니메이션 제작</h3><p>시나리오나 원작이 있다면 콘티부터 최종 마스터까지 제작합니다. 일부 장면만 맡기거나, 투자용 예고편부터 시작해도 됩니다.</p><button class="btn" type="button" data-contact="film">제작 의뢰</button></article>
+      <article><h3>광고·기업 영상</h3><p>제품 광고, 회사 소개, 행사와 옥외 전광판 영상을 만듭니다. 기존 자료와 촬영본, AI 장면을 섞어 예산에 맞춥니다.</p><button class="btn" type="button" data-contact="ad">견적 문의</button></article>
+      <article><h3>공동 제작</h3><p>플레이어스가 개발 중인 영화와 지역 IP에 함께할 제작사, 투자사, 배우를 찾습니다.</p><button class="btn" type="button" data-contact="coprod">공동 제작 제안</button></article>
+      <article><h3>제작 노하우 컨설팅</h3><p>AI 제작을 도입하려는 팀에 작업 순서, 도구, 인력 구성을 알려 드리고 첫 작품 제작을 함께합니다.</p><button class="btn" type="button" data-contact="consult">컨설팅 문의</button></article>
+    </section>
+
+    <section class="open" aria-labelledby="open-c">
+      <h2 id="open-c">진행 중인 작업과 모집</h2>
+      <div class="notices" data-notices="content"></div>
+    </section>
+    <footer class="foot"></footer>
+  </main>
+</div>
+
+<a class="corner" id="corner" href="#content"><span></span></a>
+
+<!-- ───────────── 문의 창 ───────────── -->
+<dialog class="contact" id="contact" aria-labelledby="contact-h">
+  <form method="dialog" class="contact-x"><button type="submit" aria-label="문의 창 닫기">닫기</button></form>
+  <form id="contact-form" novalidate>
+    <h2 id="contact-h">어떤 일로 연락하셨나요?</h2>
+    <fieldset class="types" id="types"><legend class="sr">문의 종류</legend></fieldset>
+    <div class="fields">
+      <label>이름<input name="name" autocomplete="name" required></label>
+      <label>회사 또는 브랜드<input name="company" autocomplete="organization"></label>
+      <label>이메일<input name="email" type="email" autocomplete="email" required></label>
+      <label>연락처 (선택)<input name="phone" type="tel" autocomplete="tel"></label>
+      <label class="wide">내용<textarea name="message" rows="5" required></textarea></label>
+    </div>
+    <p class="err" id="contact-err" role="alert"></p>
+    <div class="acts"><button class="btn" type="submit" id="send">메일로 보내기</button><button class="btn line" type="button" id="copy">내용 복사</button></div>
+    <p class="cap" id="contact-note"></p>
+  </form>
+</dialog>
+
+<noscript><style>.view{position:static!important;display:block!important;height:auto!important}</style></noscript>
+<script src="data/site-data.js"></script>
+<script src="js/cut.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
