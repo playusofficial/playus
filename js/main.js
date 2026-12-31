@@ -8,13 +8,13 @@
   const ST = JA ? { '진행 중': '開催中', '모집 중': '募集中', '준비 중': '準備中', '예정': '予定' } : {};
   const T = JA ? {
     none: '現在、募集はありません。お問い合わせいただければ、次回の募集時にご連絡します。', retail: '流通事業', content: 'コンテンツ事業', flip: 'へ切り替える', corp: 'PLAYUS Co., Ltd.', admin: '',
-    tHome: 'PLAYUS | 日本での流通とAI映像制作', tRetail: '流通事業 | PLAYUS', tContent: 'コンテンツ事業 | PLAYUS', cliff: '断崖', tower: 'ビル', cover: '元の映像に戻す', peel: '完成版だけを見る',
+    tHome: 'PLAYUS | 日本での流通とAI映像制作', tRetail: '流通事業 | PLAYUS', tContent: 'コンテンツ事業 | PLAYUS', cliff: '断崖', tower: 'ビル', flat: '一覧で見る', deep: '空間で見る', cover: '元の映像に戻す', peel: '完成版だけを見る',
     privacy: 'ご記入いただいた情報は、お問い合わせへの回答にのみ使用します。', mail: 'ボタンを押すとメールアプリが開き、内容が入力されます。開かない場合は内容をコピーして ', to: ' までお送りください。', send: '送信する',
     kind: 'お問い合わせの種類', name: 'お名前', email: 'メールアドレス', body: '内容', check: '次の項目をご確認ください: ', subj: '[ホームページ] ', co: '会社・ブランド', tel: '電話番号',
     sent1: 'メールアプリで送信すると受付完了です。アプリが開かない場合は内容をコピーして ', ok: 'お問い合わせを送信しました。ご記入のメールアドレスにご連絡します。', fail: '送信できませんでした。内容をコピーして ', copied: 'コピーしました。', nocopy: 'コピーできませんでした。内容を選択してコピーしてください。',
   } : {
     none: '지금은 열려 있는 공고가 없습니다. 문의를 남기면 다음 모집 때 먼저 연락드립니다.', retail: '유통사업', content: '콘텐츠사업', flip: ' 보기', corp: '주식회사 플레이어스', admin: '관리자',
-    tHome: '플레이어스 PLAYUS | 일본 유통과 AI 영상 제작', tRetail: '유통사업 | 플레이어스 PLAYUS', tContent: '콘텐츠사업 | 플레이어스 PLAYUS', cliff: '절벽', tower: '빌딩', cover: '원본 다시 덮기', peel: '완성본만 보기',
+    tHome: '플레이어스 PLAYUS | 일본 유통과 AI 영상 제작', tRetail: '유통사업 | 플레이어스 PLAYUS', tContent: '콘텐츠사업 | 플레이어스 PLAYUS', cliff: '절벽', tower: '빌딩', flat: '목록으로 보기', deep: '공간으로 보기', cover: '원본 다시 덮기', peel: '완성본만 보기',
     privacy: '적어 주신 정보는 문의에 답변하는 데만 사용합니다.', mail: '버튼을 누르면 메일 앱이 열리고, 적은 내용이 채워집니다. 열리지 않으면 내용을 복사해 ', to: ' 로 보내 주세요.', send: '문의 보내기',
     kind: '문의 종류', name: '이름', email: '이메일', body: '내용', check: '다음 항목을 확인해 주세요: ', subj: '[홈페이지 문의] ', co: '회사/브랜드', tel: '연락처',
     sent1: '메일 앱에서 보내기를 눌러야 접수됩니다. 앱이 열리지 않았다면 내용을 복사해 ', ok: '문의를 보냈습니다. 적어 주신 이메일로 답변드리겠습니다.', fail: '전송되지 않았습니다. 내용을 복사해 ', copied: '복사했습니다. ', nocopy: '복사하지 못했습니다. 내용을 직접 선택해 복사해 주세요.',
@@ -32,14 +32,18 @@
     const list = live.filter(n => n.area === box.dataset.notices);
     if (!list.length) { box.append(el('p', '', T.none)); return; }
     list.forEach(n => {
-      const a = el('article', 'notice'), st = el('p', 'st', ST[n.status] || n.status); if (n.status === '모집 중') st.classList.add('now');
+      const a = el('article', 'notice'), st = el('p', 'st', (JA && n.area === 'content' && n.status === '진행 중' ? '進行中' : ST[n.status]) || n.status); if (n.status === '모집 중') st.classList.add('now');
       const b = el('button', 'btn', n.button); b.type = 'button'; b.dataset.contact = n.contact; b.dataset.about = n.title;
       const m = el('div'); m.append(el('h3', '', n.title), el('p', '', n.body));
       a.append(st, m, el('p', 'when', n.when), b); box.append(a);
     });
   });
-  live.filter(n => n.home).forEach(n => { const a = el('a'); a.href = '#' + n.area; a.dataset.to = 'open'; a.append(el('b', '', ST[n.status] || n.status), el('span', '', n.title)); $('#home-now').append(a); });
-  S.records.map(tr).forEach(r => { const li = el('li'); li.append(el('span', 'd', r.date), el('b', '', r.place), el('span', '', r.what)); $('#records').append(li); });
+  ['retail', 'content'].forEach(k => { const box = el('div', 'now-' + k); $('#home-now').append(box); live.filter(n => n.home && n.area === k).slice(0, 2).forEach(n => { const a = el('a'); a.href = '#' + n.area; a.dataset.to = 'open'; a.append(el('b', '', (JA && n.area === 'content' && n.status === '진행 중' ? '進行中' : ST[n.status]) || n.status), el('span', '', n.title)); box.append(a); }); });
+  S.records.map(tr).forEach(r => {
+    const li = el('li'), f = el('div', 'face');
+    if (r.image) { const i = el('img'); i.src = /^data:/.test(r.image) ? r.image : BASE + r.image; i.onerror = () => i.remove(); i.alt = ''; i.loading = 'lazy'; f.append(i); } else { const b = el('b'), d = String(r.date).split(' ')[0].split('.'); b.append(d[0], el('br'), d[1] || ''); f.append(b); }
+    const t = el('div', 'hall-text'); t.append(el('h3', '', r.place), el('p', '', r.what), el('p', 'fact', r.date)); li.append(f, t); $('#records').append(li);
+  });
   $$('.foot').forEach(f => {
     const o = el('div', 'foot-o'); S.offices.map(tr).forEach(x => { const p = el('p'); p.append(el('b', '', x.name), document.createTextNode(x.address)); o.append(p); });
     const c = el('div', 'foot-c'), m = el('a', '', S.email); m.href = 'mailto:' + S.email; c.append(m);
@@ -54,6 +58,27 @@
     list.forEach(p => { const li = el('li'); if (p.logo) { const i = el('img'); i.src = BASE + p.logo; i.alt = p.name; i.loading = 'lazy'; i.onerror = () => i.replaceWith(el('b', '', p.name)); i.onload = () => { const k = i.naturalWidth / i.naturalHeight; i.style.width = Math.round(Math.min(Math.sqrt((k > 1.6 ? 13500 : 9000) * k), 210)) + 'px'; }; li.append(i); } else li.append(el('b', '', p.name)); box.append(li); });
   });
 
+  /* ── 첫 화면: 3D 블록 벽 ── */
+  let space = { run() {} };
+  const home = $('#view-home');
+  async function build() {
+    const local = location.protocol === 'file:';
+    if (local) await new Promise((ok, no) => { const c = el('script'); c.src = BASE + 'js/field-local.js'; c.onload = ok; c.onerror = no; document.head.append(c); });
+    const u = f => local ? window.FIELD_TEX[f] : BASE + f;
+    const f = new Field($('#space'), [
+      { top: u('assets/img/gen-popup.webp'), under: u('assets/img/city-shibuya.webp'), fa: [0.5, 0.6], fb: [0.5, 0.36] },
+      { top: u('assets/video/take-original.jpg'), under: u('assets/video/take-tower.jpg'), fa: [0.5, 0.5], fb: [0.5, 0.5] },
+    ], REDUCED);
+    $('#space').addEventListener('fielddead', () => home.classList.add('still'));
+    await f.ready; space = f; home.classList.add('ready'); f.run(cur === 'home');
+    if (!REDUCED) {
+      home.addEventListener('pointermove', e => { if (!busy) f.point(e.clientX, e.clientY); }); home.addEventListener('pointerdown', e => f.point(e.clientX, e.clientY));
+      home.addEventListener('pointerleave', () => f.leave());
+      $$('.door').forEach((d, i) => d.addEventListener('focus', () => { if (d.matches(':focus-visible')) f.burst(i); }));
+    }
+  }
+  const halls = [];
+
   /* ── 화면 뒤집기 ── */
   const order = ['retail', 'home', 'content'], views = Object.fromEntries(order.map(k => [k, $('#view-' + k)]));
   const titles = { home: T.tHome, retail: T.tRetail, content: T.tContent };
@@ -63,10 +88,11 @@
 
   function settle(k) {
     cur = k; document.body.classList.remove('solid'); document.body.dataset.view = k; document.title = titles[k];
-    $('meta[name=theme-color]').content = k === 'content' ? '#000000' : k === 'retail' ? '#ffffff' : '#ededed';
+    $('meta[name=theme-color]').content = k === 'content' ? '#000000' : '#ffffff';
     $$('[data-nav]').forEach(a => a.dataset.nav === k ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
     const o = k === 'retail' ? 'content' : 'retail';
     corner.href = '#' + o; $('span', corner).textContent = T[o].replace('コンテンツ事業', 'コンテンツ'); corner.setAttribute('aria-label', T[o] + T.flip);
+    space.run(k === 'home'); halls.forEach(h => h.kick());
     $$('[data-lang]').forEach(a => { a.href = a.dataset.lang + (k === 'home' ? '' : '#' + k); });
   }
   function jump() { if (scrollTo) { const t = $('.' + scrollTo, views[cur]); scrollTo = null; if (t) views[cur].scrollTop = t.offsetTop - 40; } }
@@ -115,48 +141,12 @@
   const bar = () => document.body.classList.toggle('solid', cur !== 'home' && views[cur].scrollTop > 30);
   order.forEach(k => views[k].addEventListener('scroll', bar, { passive: true })); bar();
 
-  /* ── 팝업북 ── */
-  const book = $('#book'), L = $('.page-l'), R = $('.page-r'), letters = $$('.wordmark span'), small = matchMedia('(max-width:760px)');
-  if (!REDUCED) {
-    let tx = 0, ty = 0, x = 0, y = 0, open = 0, raf = 0;
-    const draw = () => {
-      raf = 0; x += (tx - x) * 0.09; y += (ty - y) * 0.09; open += (1 - open) * 0.055;
-      const c = 1 - open;
-      if (!small.matches) {
-        book.style.transform = `rotateX(${7 - y * 7}deg) rotateY(${x * 5}deg)`;
-        L.style.transform = `rotateY(${15 + x * 9 + c * 72}deg)`; R.style.transform = `rotateY(${-15 + x * 9 - c * 72}deg)`;
-      } else {
-        book.style.transform = ''; L.style.transform = c < 0.005 ? 'none' : `rotateX(${-c * 60}deg)`; R.style.transform = c < 0.005 ? 'none' : `rotateX(${c * 60}deg)`;
-      }
-      letters.forEach((s, i) => { const d = (i - 2.5) / 2.5, up = Math.min(1, Math.max(0, open * 1.5 - i * 0.08)); s.style.transform = `translate3d(${-x * (14 + 10 * Math.abs(d))}px,${-y * 8}px,0) rotateX(${(1 - up) * -88}deg) rotateY(${x * 10 + d * 5}deg)`; });
-      if (Math.abs(tx - x) + Math.abs(ty - y) > 0.002 || open < 0.999) raf = requestAnimationFrame(draw);
-    };
-    const kick = () => { if (!raf) raf = requestAnimationFrame(draw); };
-    if (FINE) views.home.addEventListener('pointermove', e => { tx = e.clientX / innerWidth * 2 - 1; ty = e.clientY / innerHeight * 2 - 1; kick(); });
-    small.addEventListener('change', kick); draw();
-  }
+  build().catch(() => home.classList.add('still'));
+  halls.push(new Hall($('#hall-r'), views.retail, T), new Hall($('#hall-c'), views.content, T));
 
   /* ── 병풍 ── */
   const folds = $$('.fold');
   folds.forEach(f => { const on = () => folds.forEach(g => g.classList.toggle('on', g === f)); f.addEventListener('pointerenter', on); f.addEventListener('click', on); });
-
-  /* ── 포스터 세우기: 스크롤한 만큼 일어섬 ── */
-  const stand = $('#stand'), figs = $$('figure', stand);
-  if (!REDUCED) {
-    const up = () => {
-      const r = stand.getBoundingClientRect(), p = (innerHeight - r.top) / (innerHeight * 0.75);
-      figs.forEach((f, i) => { const k = Math.min(1, Math.max(0, p * 1.35 - 0.25 - i * 0.09)); f.style.transform = `rotateX(${(1 - k) * 84}deg)`; });
-    };
-    views.retail.addEventListener('scroll', up, { passive: true }); addEventListener('resize', up); up();
-  }
-
-  /* ── 작품 영상은 보일 때만 재생 ── */
-  const vio = new IntersectionObserver(es => es.forEach(e => {
-    const v = e.target;
-    if (e.isIntersecting && !REDUCED) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else if (v.src) v.pause();
-  }), { threshold: 0.25 });
-  $$('video[data-src]').forEach(v => vio.observe(v));
-  if (REDUCED) $$('video[data-src]').forEach(v => { v.src = v.dataset.src; v.controls = true; });
 
   initCuts();
   const takeCut = () => { initCuts(); return Cuts.get($('#take')); }, peel = $('#peel');

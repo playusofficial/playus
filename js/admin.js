@@ -96,7 +96,7 @@
     records(p) {
       const L = data.records;
       p.append(head('최근 기록을 위에 둡니다.', '기록 추가', () => ({ date: '', place: '', what: '', ja: {} }), L));
-      L.forEach((n, i) => p.append(item(L, i, n.place, n.date, [field('날짜', n, 'date', { ph: '예: 2027.3.1 – 14' }), field('장소', n, 'place'), field('내용', n, 'what', { wide: true }), el('h3', { text: '일본어 화면' }), field('장소', sub(n, 'ja'), 'place'), field('내용', n.ja, 'what')])));
+      L.forEach((n, i) => p.append(item(L, i, n.place, n.date, [field('날짜', n, 'date', { ph: '예: 2027.3.1 – 14' }), field('장소', n, 'place'), field('내용', n, 'what', { wide: true }), el('h3', { text: '일본어 화면' }), field('장소', sub(n, 'ja'), 'place'), field('내용', n.ja, 'what'), el('label', { class: 'wide', text: '사진 또는 포스터 (선택. 없으면 연도와 월이 크게 나옵니다)' }, el('input', { type: 'file', accept: 'image/png,image/jpeg,image/webp', onchange: e => logo(e.target.files[0], n, 'image') }))], n.image ? el('img', { src: pics[n.image] ? pics[n.image].url : n.image, alt: '' }) : null)));
     },
     basic(p) {
       const b = el('div', { class: 'body' }, field('문의 받을 이메일', data, 'email', { type: 'email', wide: true }), field('문의 폼 주소 (Formspree 등에서 받은 주소. 비우면 메일 앱이 열립니다)', data, 'formEndpoint', { type: 'url', wide: true, ph: 'https://' }));
@@ -107,13 +107,14 @@
   function draw() { document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === tab)); const p = $('#panel'); p.replaceChildren(); panels[tab](p); }
   $('#tabs').addEventListener('click', e => { if (e.target.dataset.tab) { tab = e.target.dataset.tab; opened = null; draw(); } });
 
-  async function logo(file, n) {
+  async function logo(file, n, key = 'logo') {
+    const photo = key === 'image';
     if (!file) return;
     if (!/^image\/(png|jpeg|webp)$/.test(file.type) || file.size > 15e6) { mark('PNG, JPG, WebP 파일(15MB 이하)만 올릴 수 있습니다.'); return; }
     try {
-      const im = await createImageBitmap(file), k = Math.min(1, 640 / Math.max(im.width, im.height)), c = el('canvas'); c.width = Math.max(1, Math.round(im.width * k)); c.height = Math.max(1, Math.round(im.height * k)); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
-      const url = c.toDataURL('image/png'); if (pics[n.logo]) delete pics[n.logo];
-      n.logo = 'assets/partners/logo-' + Date.now().toString(36) + '.png'; pics[n.logo] = { url, b64: url.split(',')[1] }; opened = n; draw(); mark();
+      const im = await createImageBitmap(file), k = Math.min(1, (photo ? 1200 : 640) / Math.max(im.width, im.height)), c = el('canvas'); c.width = Math.max(1, Math.round(im.width * k)); c.height = Math.max(1, Math.round(im.height * k)); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+      const url = photo ? c.toDataURL('image/jpeg', 0.86) : c.toDataURL('image/png'); if (pics[n[key]]) delete pics[n[key]];
+      n[key] = (photo ? 'assets/img/record-' : 'assets/partners/logo-') + Date.now().toString(36) + (photo ? '.jpg' : '.png'); pics[n[key]] = { url, b64: url.split(',')[1] }; opened = n; draw(); mark();
     } catch (_) { mark('이 파일은 이미지로 읽을 수 없습니다.'); }
   }
 
@@ -130,7 +131,7 @@
     busy = true; mark('저장하는 중입니다…');
     try {
       const cur = await gh('/contents/' + FILE + '?ref=main'); if (cur.sha !== sha) { const e = new Error(); e.status = 409; throw e; }
-      for (const path of Object.keys(pics)) { if (data.partners.some(n => n.logo === path)) await gh('/contents/' + path, { method: 'PUT', body: JSON.stringify({ message: '파트너 로고 추가', content: pics[path].b64, branch: 'main' }) }); delete pics[path]; }
+      for (const path of Object.keys(pics)) { if (data.partners.some(n => n.logo === path) || data.records.some(n => n.image === path)) await gh('/contents/' + path, { method: 'PUT', body: JSON.stringify({ message: '이미지 추가', content: pics[path].b64, branch: 'main' }) }); delete pics[path]; }
       const r = await gh('/contents/' + FILE, { method: 'PUT', body: JSON.stringify({ message: '관리자 화면에서 내용 수정', content: enc(build(data)), sha, branch: 'main' }) });
       sha = r.content.sha; base = copy(data); try { localStorage.removeItem('playus-draft'); } catch (_) {}
       busy = false; mark('저장했습니다. 1~2분 뒤 홈페이지에 반영됩니다.');
@@ -138,7 +139,7 @@
   });
   $('#reset').addEventListener('click', () => { if (confirm('저장하지 않은 내용을 모두 되돌릴까요?')) { data = copy(base); Object.keys(pics).forEach(k => delete pics[k]); opened = null; draw(); mark(); } });
   $('#preview').addEventListener('click', () => {
-    const d = copy(data); d.partners.forEach(n => { if (pics[n.logo]) n.logo = pics[n.logo].url; });
+    const d = copy(data); d.partners.forEach(n => { if (pics[n.logo]) n.logo = pics[n.logo].url; }); d.records.forEach(n => { if (pics[n.image]) n.image = pics[n.image].url; });
     try { localStorage.setItem('playus-draft', JSON.stringify(d)); window.open('index.html?preview#' + (tab === 'partners' ? 'content' : 'retail'), '_blank'); } catch (_) { mark('이 브라우저에서는 미리보기를 열 수 없습니다.'); }
   });
 
