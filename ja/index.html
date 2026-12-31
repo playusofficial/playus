@@ -17,7 +17,7 @@
 <link rel="canonical" href="https://playusofficial.github.io/playus/ja/">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../css/style.css?v=6">
+<link rel="stylesheet" href="../css/style.css?v=7">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"PLAYUS Co., Ltd.","alternateName":"PLAYUS","url":"https://playusofficial.github.io/playus/","email":"playusofficial@gmail.com","founder":{"@type":"Person","name":"黄注玹"},"address":[{"@type":"PostalAddress","addressCountry":"KR","addressLocality":"Busan","streetAddress":"31 Wachi-ro, Yeongdo-gu"},{"@type":"PostalAddress","addressCountry":"JP","addressLocality":"東京都港区赤坂","streetAddress":"赤坂光和ビル 5F"}]}</script>
 </head>
 <body data-view="home">
@@ -71,12 +71,24 @@
       </div>
     </section>
 
-    <section class="hall" id="hall-r" aria-labelledby="places-h">
-      <div class="hall-pin">
-        <canvas class="hall-floor" aria-hidden="true"></canvas>
-        <div class="hall-head"><h2 id="places-h">ポップアップ運営実績</h2><button type="button" class="hall-flat">一覧で見る</button></div>
-        <ol class="hall-track" id="records"></ol>
+    <section class="next" id="next-r" aria-labelledby="next-rh">
+      <div class="next-h"><h2 id="next-rh">2027 日本進出プロジェクト</h2><p>流通網と映像制作力を組み合わせ、海外ブランドの日本市場への定着を支援します。</p></div>
+      <canvas class="stage3d" id="mini-next-r" aria-hidden="true"></canvas>
+      <ol class="next-l" style="--n:2">
+          <li class="on"><button type="button" data-stage="0" aria-pressed="true">欧州ブランドの日本進出</button>
+            <div class="next-t"><img loading="lazy" src="../assets/img/mini-europe.webp" alt=""><p>欧州ブランドの日本での立ち上げを進めます。届出の手配とローカライズ、ポップアップ、販路の開拓を一つのチームでつなぎます。</p><button class="go" type="button" data-contact="japan">日本進出の相談</button></div></li>
+          <li><button type="button" data-stage="1" aria-pressed="false">ヒマラヤ製品の日本オンライン発売</button>
+            <div class="next-t"><img loading="lazy" src="../assets/img/mini-online.webp" alt=""><p>ヒマラヤ製品を日本のオンライン市場で展開します。商品ページのローカライズ、販売運営、プロモーション映像をまとめて準備します。</p><button class="go" type="button" data-contact="japan">オンライン流通の相談</button></div></li>
+      </ol>
+    </section>
+
+    <section class="map" id="map-r" aria-labelledby="places-h">
+      <canvas class="stage3d" id="mini-map" aria-hidden="true"></canvas>
+      <div class="map-l">
+        <h2 id="places-h">ポップアップ運営実績</h2>
+        <ol id="records"></ol>
       </div>
+      <figure class="map-p" id="map-p" hidden><img alt=""></figure>
     </section>
 
     <section class="steps" aria-labelledby="steps-h">
@@ -93,7 +105,7 @@
 
     <section class="partners" aria-labelledby="part-r">
       <h2 id="part-r">パートナー</h2>
-      <ul data-partners="retail"></ul>
+      <div class="pgs" data-partners="retail"></div>
     </section>
 
     <section class="open" aria-labelledby="open-r">
@@ -112,7 +124,8 @@
         <h1 tabindex="-1">撮影した演技の上に<br>世界を構築する</h1>
         <p>実写撮影、AIバーチャルプロダクション、ポストプロダクションを一つのパイプラインで運用する、映画・アニメーション制作スタジオです。</p>
         <div class="acts" role="group" aria-label="シーンを選ぶ">
-          <button class="btn chip" type="button" data-shot="car" aria-pressed="true">カーアクション</button>
+          <button class="btn chip" type="button" data-shot="crowd" aria-pressed="true">群衆VFX</button>
+          <button class="btn chip" type="button" data-shot="car" aria-pressed="false">カーアクション</button>
           <button class="btn chip" type="button" data-shot="boom" aria-pressed="false">爆破VFX</button>
           <button class="btn chip" type="button" data-shot="wire" aria-pressed="false">高所アクション</button>
         </div>
@@ -144,7 +157,7 @@
     <section class="line" id="line" aria-labelledby="line-h">
       <div class="line-pin">
         <canvas class="stage3d" id="mini-line" aria-hidden="true"></canvas>
-        <div class="line-head"><h2 id="line-h">AIプロダクション<br>スタジオ</h2><p>ボリュメトリックスタジオに代わる選択肢。企画、撮影、ポストプロダクションをワンサイクルで運用し、映画、アニメーション、広告に対応します。</p></div>
+        <div class="line-head"><h2 id="line-h">AIプロダクション<br>スタジオ</h2><p>ボリュメトリックスタジオに代わる選択肢。企画、撮影、ポストプロダクションを一つのサイクルで運営します。絵コンテ、キービジュアル、編集版の各段階で、お客さまの確認をいただきます。</p></div>
         <ol class="line-steps">
           <li><img loading="lazy" src="../assets/img/mini-writers.webp" alt=""><h3>企画・プリプロダクション</h3><p>シナリオ、コンセプトデザイン、絵コンテ、プリビズ</p></li>
           <li><img loading="lazy" src="../assets/img/mini-studio.webp" alt=""><h3>撮影</h3><p>俳優の実写撮影、パフォーマンス撮影、スタジオセット</p></li>
@@ -154,26 +167,27 @@
       </div>
     </section>
 
+    <section class="next" id="next-c" aria-labelledby="next-ch">
+      <div class="next-h"><h2 id="next-ch">2027 制作ラインアップ</h2><p>劇場、配信、SNSまでを一つのAI制作パイプラインでつなぎます。企画段階からご一緒いただけるパートナーを求めています。</p></div>
+      <canvas class="stage3d" id="mini-next-c" aria-hidden="true"></canvas>
+      <ol class="next-l" style="--n:4">
+          <li class="on"><button type="button" data-stage="0" aria-pressed="true">劇場公開の長編映画</button>
+            <div class="next-t"><img loading="lazy" src="../assets/img/mini-cinema.webp" alt=""><p>ホラーとSFの長編を、劇場公開を目標に準備しています。ハリウッドの制作会社と企画中で、俳優の実写撮影とスタジオセットを基盤に制作します。</p><button class="go" type="button" data-contact="coprod">共同制作・出資の相談</button></div></li>
+          <li><button type="button" data-stage="1" aria-pressed="false">AIインフルエンサーのショート動画</button>
+            <div class="next-t"><img loading="lazy" src="../assets/img/mini-creator.webp" alt=""><p>2027年、自社AIインフルエンサーとリールの自動化制作ラインを稼働させます。ブランドのキャンペーンに合わせたショート動画を、安定した品質で継続的に供給します。</p><button class="go" type="button" data-contact="short">ブランド協業の相談</button></div></li>
+          <li><button type="button" data-stage="2" aria-pressed="false">ショートドラマ</button>
+            <div class="next-t"><img loading="lazy" src="../assets/img/mini-drama.webp" alt=""><p>縦型画面に合わせたシリーズを、企画からポストプロダクションまで制作します。ブランドを物語に自然に組み込む協業も可能です。</p><button class="go" type="button" data-contact="short">ショートドラマ協業の相談</button></div></li>
+          <li><button type="button" data-stage="3" aria-pressed="false">オリジナルIP</button>
+            <div class="next-t"><img loading="lazy" src="../assets/img/mini-book.webp" alt=""><p>自社シナリオで、韓国と日本を舞台にした新しいIPを開発します。受賞作「RENDER」は12分の拡張版を制作中です。</p><button class="go" type="button" data-contact="coprod">IP共同開発の相談</button></div></li>
+      </ol>
+    </section>
+
     <section class="trio" aria-labelledby="ways-h">
       <h2 id="ways-h">制作手法</h2>
       <div>
         <article><div class="pic wipe-s"><img loading="lazy" src="../assets/img/mocap-b.webp" alt="武術監督のパフォーマンス撮影"><img loading="lazy" src="../assets/img/anim-a.webp" alt="「コーヒー神功」の完成場面"></div><h3>パフォーマンスベースのアニメーション</h3><p>武術監督の動きと俳優の声を、キャラクターの演技に落とし込みます。「コーヒー神功」</p></article>
         <article><div class="pic wipe-s"><img loading="lazy" src="../assets/img/cg-b.webp" alt="合成シーンのワイヤーフレーム"><img loading="lazy" src="../assets/img/cg-a.webp" alt="3D製品を合成した完成場面"></div><h3>実写ベースの3D合成</h3><p>撮影映像のカメラワークと光に合わせて3Dモデルを合成します。BONAFIDE</p></article>
         <article><div class="pic wipe-s"><img loading="lazy" src="../assets/img/render-w.webp" alt="シーンのワイヤーフレーム"><img loading="lazy" src="../assets/img/render-crew.webp" alt="「RENDER」の場面"></div><h3>フルAIシネマ</h3><p>俳優、空間、カメラワークまでAIで設計し、一本の映画に仕上げます。「RENDER」</p></article>
-      </div>
-    </section>
-
-    <section class="slate" aria-labelledby="slate-h">
-      <img loading="lazy" src="../assets/img/mini-book.webp" alt="">
-      <div class="slate-text">
-        <h2 id="slate-h">オリジナルIP</h2>
-        <p>自社シナリオをもとに、韓国と日本を舞台にした新規IPを開発・制作します。</p>
-        <ul>
-          <li><b>2027</b><div><h3>AI長編映画</h3><p>ハリウッドの制作会社と企画中。俳優の実写撮影、スタジオセットで制作。</p></div></li>
-          <li><b>制作中</b><div><h3>RENDER 拡張版</h3><p>受賞作を12分の短編に拡張。</p></div></li>
-          <li><b>開発中</b><div><h3>日韓の新規IP</h3><p>地域とキャラクターを軸にした映画・アニメーションのシナリオ。</p></div></li>
-        </ul>
-        <button class="btn" type="button" data-contact="coprod">共同制作の相談</button>
       </div>
     </section>
 
@@ -201,7 +215,7 @@
 
     <section class="partners" aria-labelledby="part-c">
       <h2 id="part-c">パートナー</h2>
-      <ul data-partners="content"></ul>
+      <div class="pgs" data-partners="content"></div>
     </section>
 
     <section class="offers" aria-labelledby="offers-h">
@@ -210,6 +224,7 @@
         <button type="button" data-contact="film"><strong>映画</strong><span>長編・短編の企画、撮影、ポストプロダクション</span><i>相談する</i></button>
         <button type="button" data-contact="film"><strong>アニメーション</strong><span>2D・3Dスタイルのシリーズと短編、吹替演出</span><i>相談する</i></button>
         <button type="button" data-contact="ad"><strong>広告・ブランドフィルム</strong><span>製品広告、企業紹介映像、3D合成広告</span><i>相談する</i></button>
+        <button type="button" data-contact="short"><strong>AIインフルエンサー・ショートドラマ</strong><span>リールの定期制作、縦型シリーズ、ブランド協業</span><i>相談する</i></button>
         <button type="button" data-contact="event"><strong>展示・イベント</strong><span>国内外のイベント企画、空間演出、運営代行</span><i>相談する</i></button>
         <button type="button" data-contact="coprod"><strong>共同制作・出資</strong><span>長編映画とオリジナルIPの共同開発</span><i>相談する</i></button>
         <button type="button" data-contact="consult"><strong>制作コンサルティング</strong><span>AI制作パイプラインの導入と実務アドバイス</span><i>相談する</i></button>
@@ -247,9 +262,9 @@
 
 <noscript><style>.view{position:static!important;display:block!important;height:auto!important}</style></noscript>
 <script>document.write('<script src="../data/site-data.js?t=' + Math.floor(Date.now() / 60000) + '"><\/script>')</script>
-<script src="../js/mini.js?v=6"></script>
-<script src="../js/wipe.js?v=6"></script>
-<script src="../js/hall.js?v=6"></script>
-<script src="../js/main.js?v=6"></script>
+<script src="../js/mini.js?v=7"></script>
+<script src="../js/wipe.js?v=7"></script>
+<script src="../js/hall.js?v=7"></script>
+<script src="../js/main.js?v=7"></script>
 </body>
 </html>
