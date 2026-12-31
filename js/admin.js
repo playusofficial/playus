@@ -69,7 +69,7 @@
     return d;
   }
   const head = (t, label, make, list) => el('div', { class: 'top' }, el('p', { class: 'note', text: t }), el('button', { type: 'button', text: label, onclick: () => { const n = make(); list.unshift(n); opened = n; draw(); mark(); } }));
-  const AREA = { retail: '유통사업', content: '콘텐츠사업' }, AREA3 = { ...AREA, both: '두 곳 모두' };
+  const AREA = { retail: '유통사업', content: '콘텐츠사업' }, AREA3 = { ...AREA, both: '두 곳 모두' }, GROUP = { media: '방송', brand: '기업·브랜드', public: '공공·기관', place: '공간·유통' };
 
   const panels = {
     notices(p) {
@@ -85,18 +85,18 @@
     },
     partners(p) {
       const L = data.partners;
-      p.append(head('로고는 홈페이지에서 흑백으로 보이고, 마우스를 올리면 원래 색이 나옵니다.', '파트너 추가', () => ({ name: '', logo: '', area: 'content', show: true }), L));
+      p.append(head('로고는 홈페이지에서 흑백으로 보입니다. 흰 바탕이 있는 로고도 바탕 없이 나옵니다.', '파트너 추가', () => ({ name: '', logo: '', area: 'content', group: 'brand', show: true }), L));
       L.forEach((n, i) => {
         const src = pics[n.logo] ? pics[n.logo].url : n.logo;
         p.append(item(L, i, n.name, AREA3[n.area], [
-          field('홈페이지에 보이기', n, 'show', { type: 'checkbox', def: true, wide: true }), field('이름', n, 'name'), field('보일 곳', n, 'area', { options: AREA3 }),
+          field('홈페이지에 보이기', n, 'show', { type: 'checkbox', def: true, wide: true }), field('이름', n, 'name'), field('보일 곳', n, 'area', { options: AREA3 }), field('묶음', n, 'group', { options: GROUP }), field('일본어 표기 (비우면 그대로)', sub(n, 'ja'), 'name'),
           el('label', { class: 'wide', text: '로고 파일 (배경이 투명한 PNG가 가장 좋습니다. 없으면 이름이 글자로 나옵니다)' }, el('input', { type: 'file', accept: 'image/png,image/jpeg,image/webp', onchange: e => logo(e.target.files[0], n) }))], src ? el('img', { src, alt: '' }) : null));
       });
     },
     records(p) {
       const L = data.records;
       p.append(head('최근 기록을 위에 둡니다.', '기록 추가', () => ({ date: '', place: '', what: '', ja: {} }), L));
-      L.forEach((n, i) => p.append(item(L, i, n.place, n.date, [field('날짜', n, 'date', { ph: '예: 2027.3.1 – 14' }), field('장소', n, 'place'), field('내용', n, 'what', { wide: true }), el('h3', { text: '일본어 화면' }), field('장소', sub(n, 'ja'), 'place'), field('내용', n.ja, 'what'), el('label', { class: 'wide', text: '사진 또는 포스터 (선택. 없으면 연도와 월이 크게 나옵니다)' }, el('input', { type: 'file', accept: 'image/png,image/jpeg,image/webp', onchange: e => logo(e.target.files[0], n, 'image') }))], n.image ? el('img', { src: pics[n.image] ? pics[n.image].url : n.image, alt: '' }) : null)));
+      L.forEach((n, i) => p.append(item(L, i, n.place, n.date, [field('날짜', n, 'date', { ph: '예: 2027.3.1 – 14' }), field('장소 (도시 이름을 넣으면 지도에서 그곳으로 이동합니다)', n, 'place'), field('내용', n, 'what', { wide: true }), el('h3', { text: '일본어 화면' }), field('장소', sub(n, 'ja'), 'place'), field('내용', n.ja, 'what'), el('label', { class: 'wide', text: '사진 또는 포스터 (선택)' }, el('input', { type: 'file', accept: 'image/png,image/jpeg,image/webp', onchange: e => logo(e.target.files[0], n, 'image') }))], n.image ? el('img', { src: pics[n.image] ? pics[n.image].url : n.image, alt: '' }) : null)));
     },
     basic(p) {
       const b = el('div', { class: 'body' }, field('문의 받을 이메일', data, 'email', { type: 'email', wide: true }), field('문의 폼 주소 (Formspree 등에서 받은 주소. 비우면 메일 앱이 열립니다)', data, 'formEndpoint', { type: 'url', wide: true, ph: 'https://' }));
