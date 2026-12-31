@@ -172,7 +172,8 @@ window.SITE = {
       "ja": {
         "place": "東京 中目黒",
         "what": "COSSBEAUTY × SUTP バケーションポップアップ"
-      }
+      },
+      "image": "assets/img/pop-nakameguro.webp"
     },
     {
       "date": "2024.6.16 – 29",
@@ -181,7 +182,8 @@ window.SITE = {
       "ja": {
         "place": "釜山 P.ARK",
         "what": "FROM SHIBUYA TO BUSAN 日本ブランド企画ポップアップ"
-      }
+      },
+      "image": "assets/img/pop-park24.webp"
     },
     {
       "date": "2023.9.4 – 10.3",
@@ -190,7 +192,8 @@ window.SITE = {
       "ja": {
         "place": "釜山 P.ARK 5F",
         "what": "COSSBEAUTYポップアップ"
-      }
+      },
+      "image": "assets/img/pop-park23.webp"
     },
     {
       "date": "2023.6.26 – 28",
@@ -199,7 +202,8 @@ window.SITE = {
       "ja": {
         "place": "東京 渋谷スクランブルスクエア 5F",
         "what": "R-SPIDER ポップアップ"
-      }
+      },
+      "image": "assets/img/pop-scramble.webp"
     }
   ],
   "partners": [
