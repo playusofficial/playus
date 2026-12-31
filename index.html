@@ -17,7 +17,7 @@
 <link rel="canonical" href="https://playusofficial.github.io/playus/">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/style.css?v=6">
+<link rel="stylesheet" href="css/style.css?v=7">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"주식회사 플레이어스","alternateName":"PLAYUS","url":"https://playusofficial.github.io/playus/","email":"playusofficial@gmail.com","founder":{"@type":"Person","name":"황주현"},"address":[{"@type":"PostalAddress","addressCountry":"KR","addressLocality":"부산광역시 영도구","streetAddress":"와치로 31"},{"@type":"PostalAddress","addressCountry":"JP","addressLocality":"東京都港区赤坂","streetAddress":"赤坂光和ビル 5F"}]}</script>
 </head>
 <body data-view="home">
@@ -71,12 +71,24 @@
       </div>
     </section>
 
-    <section class="hall" id="hall-r" aria-labelledby="places-h">
-      <div class="hall-pin">
-        <canvas class="hall-floor" aria-hidden="true"></canvas>
-        <div class="hall-head"><h2 id="places-h">팝업 운영 실적</h2><button type="button" class="hall-flat">목록으로 보기</button></div>
-        <ol class="hall-track" id="records"></ol>
+    <section class="next" id="next-r" aria-labelledby="next-rh">
+      <div class="next-h"><h2 id="next-rh">2027 일본 진출 프로젝트</h2><p>유통망과 콘텐츠 제작 역량을 결합해 해외 브랜드의 일본 시장 안착을 지원합니다.</p></div>
+      <canvas class="stage3d" id="mini-next-r" aria-hidden="true"></canvas>
+      <ol class="next-l" style="--n:2">
+          <li class="on"><button type="button" data-stage="0" aria-pressed="true">유럽 브랜드 일본 진출</button>
+            <div class="next-t"><img loading="lazy" src="assets/img/mini-europe.webp" alt=""><p>유럽 브랜드의 일본 런칭을 추진합니다. 인허가 지원과 현지화, 팝업스토어, 유통 채널 입점을 한 팀이 연결합니다.</p><button class="go" type="button" data-contact="japan">일본 진출 상담</button></div></li>
+          <li><button type="button" data-stage="1" aria-pressed="false">히말라야 일본 온라인 런칭</button>
+            <div class="next-t"><img loading="lazy" src="assets/img/mini-online.webp" alt=""><p>히말라야 제품을 일본 온라인 시장에 선보입니다. 상품 페이지 현지화와 판매 운영, 프로모션 콘텐츠를 함께 준비합니다.</p><button class="go" type="button" data-contact="japan">온라인 유통 상담</button></div></li>
+      </ol>
+    </section>
+
+    <section class="map" id="map-r" aria-labelledby="places-h">
+      <canvas class="stage3d" id="mini-map" aria-hidden="true"></canvas>
+      <div class="map-l">
+        <h2 id="places-h">팝업 운영 실적</h2>
+        <ol id="records"></ol>
       </div>
+      <figure class="map-p" id="map-p" hidden><img alt=""></figure>
     </section>
 
     <section class="steps" aria-labelledby="steps-h">
@@ -93,7 +105,7 @@
 
     <section class="partners" aria-labelledby="part-r">
       <h2 id="part-r">파트너</h2>
-      <ul data-partners="retail"></ul>
+      <div class="pgs" data-partners="retail"></div>
     </section>
 
     <section class="open" aria-labelledby="open-r">
@@ -112,7 +124,8 @@
         <h1 tabindex="-1">촬영한 연기 위에<br>세계를 구축합니다</h1>
         <p>실사 촬영과 AI 버추얼 프로덕션, 후반작업을 하나의 파이프라인으로 운영하는 영화·애니메이션 제작 스튜디오입니다.</p>
         <div class="acts" role="group" aria-label="장면 선택">
-          <button class="btn chip" type="button" data-shot="car" aria-pressed="true">카 액션</button>
+          <button class="btn chip" type="button" data-shot="crowd" aria-pressed="true">크라우드 VFX</button>
+          <button class="btn chip" type="button" data-shot="car" aria-pressed="false">카 액션</button>
           <button class="btn chip" type="button" data-shot="boom" aria-pressed="false">폭파 VFX</button>
           <button class="btn chip" type="button" data-shot="wire" aria-pressed="false">고공 액션</button>
         </div>
@@ -144,7 +157,7 @@
     <section class="line" id="line" aria-labelledby="line-h">
       <div class="line-pin">
         <canvas class="stage3d" id="mini-line" aria-hidden="true"></canvas>
-        <div class="line-head"><h2 id="line-h">AI 프로덕션 스튜디오</h2><p>볼류메트릭 스튜디오의 대안. 기획, 촬영, 후반작업을 한 사이클로 운영해 영화, 애니메이션, 광고에 대응합니다.</p></div>
+        <div class="line-head"><h2 id="line-h">AI 프로덕션 스튜디오</h2><p>볼류메트릭 스튜디오의 대안. 기획, 촬영, 후반작업을 한 사이클로 운영합니다. 스토리보드, 키 이미지, 편집본 단계마다 고객사 확인을 거칩니다.</p></div>
         <ol class="line-steps">
           <li><img loading="lazy" src="assets/img/mini-writers.webp" alt=""><h3>기획·프리프로덕션</h3><p>시나리오, 콘셉트 디자인, 스토리보드, 프리비즈</p></li>
           <li><img loading="lazy" src="assets/img/mini-studio.webp" alt=""><h3>촬영</h3><p>배우 실사 촬영, 퍼포먼스 촬영, 스튜디오 세트</p></li>
@@ -154,26 +167,27 @@
       </div>
     </section>
 
+    <section class="next" id="next-c" aria-labelledby="next-ch">
+      <div class="next-h"><h2 id="next-ch">2027 제작 라인업</h2><p>극장, 플랫폼, 소셜까지 하나의 AI 제작 파이프라인으로 이어집니다. 기획 단계부터 함께할 파트너를 찾습니다.</p></div>
+      <canvas class="stage3d" id="mini-next-c" aria-hidden="true"></canvas>
+      <ol class="next-l" style="--n:4">
+          <li class="on"><button type="button" data-stage="0" aria-pressed="true">극장 개봉 장편영화</button>
+            <div class="next-t"><img loading="lazy" src="assets/img/mini-cinema.webp" alt=""><p>호러와 SF 장르의 장편을 극장 개봉 목표로 준비합니다. 할리우드 제작사와 기획 중이며, 배우 실사 촬영과 스튜디오 세트를 기반으로 제작합니다.</p><button class="go" type="button" data-contact="coprod">공동 제작·투자 문의</button></div></li>
+          <li><button type="button" data-stage="1" aria-pressed="false">AI 인플루언서 숏폼</button>
+            <div class="next-t"><img loading="lazy" src="assets/img/mini-creator.webp" alt=""><p>2027년 자체 AI 인플루언서와 릴스 자동화 제작 라인을 가동합니다. 브랜드 캠페인에 맞는 숏폼을 일관된 품질로 꾸준히 공급합니다.</p><button class="go" type="button" data-contact="short">브랜드 협업 문의</button></div></li>
+          <li><button type="button" data-stage="2" aria-pressed="false">숏드라마</button>
+            <div class="next-t"><img loading="lazy" src="assets/img/mini-drama.webp" alt=""><p>세로 화면에 맞춘 시리즈를 기획부터 후반작업까지 제작합니다. 브랜드가 이야기 안에 자연스럽게 놓이는 협업도 가능합니다.</p><button class="go" type="button" data-contact="short">숏드라마 협업 문의</button></div></li>
+          <li><button type="button" data-stage="3" aria-pressed="false">오리지널 IP</button>
+            <div class="next-t"><img loading="lazy" src="assets/img/mini-book.webp" alt=""><p>자체 시나리오로 한국과 일본을 무대로 한 신규 IP를 개발합니다. 수상작 「RENDER」는 12분 확장판을 제작 중입니다.</p><button class="go" type="button" data-contact="coprod">IP 공동 개발 문의</button></div></li>
+      </ol>
+    </section>
+
     <section class="trio" aria-labelledby="ways-h">
       <h2 id="ways-h">제작 기법</h2>
       <div>
         <article><div class="pic wipe-s"><img loading="lazy" src="assets/img/mocap-b.webp" alt="무술감독 퍼포먼스 촬영"><img loading="lazy" src="assets/img/anim-a.webp" alt="「커피신공」 최종 장면"></div><h3>퍼포먼스 기반 애니메이션</h3><p>무술감독의 동작과 배우의 목소리를 캐릭터 연기로 옮깁니다. 「커피신공」</p></article>
         <article><div class="pic wipe-s"><img loading="lazy" src="assets/img/cg-b.webp" alt="합성 장면 와이어프레임"><img loading="lazy" src="assets/img/cg-a.webp" alt="3D 제품을 합성한 최종 장면"></div><h3>실사 기반 3D 합성</h3><p>촬영 영상의 카메라 움직임과 빛에 맞춰 3D 모델을 합성합니다. BONAFIDE</p></article>
         <article><div class="pic wipe-s"><img loading="lazy" src="assets/img/render-w.webp" alt="장면 와이어프레임"><img loading="lazy" src="assets/img/render-crew.webp" alt="「RENDER」 장면"></div><h3>풀 AI 시네마</h3><p>배우, 공간, 카메라 워크까지 AI로 설계해 한 편의 영화로 완성합니다. 「RENDER」</p></article>
-      </div>
-    </section>
-
-    <section class="slate" aria-labelledby="slate-h">
-      <img loading="lazy" src="assets/img/mini-book.webp" alt="">
-      <div class="slate-text">
-        <h2 id="slate-h">오리지널 IP</h2>
-        <p>자체 시나리오를 바탕으로 한국과 일본을 무대로 한 신규 IP를 개발하고 제작합니다.</p>
-        <ul>
-          <li><b>2027</b><div><h3>AI 장편영화</h3><p>할리우드 제작사와 기획 중. 배우 실사 촬영, 스튜디오 세트 제작.</p></div></li>
-          <li><b>제작 중</b><div><h3>RENDER 확장판</h3><p>수상작을 12분 단편으로 확장.</p></div></li>
-          <li><b>개발 중</b><div><h3>한일 신규 IP</h3><p>지역과 캐릭터를 기반으로 한 영화·애니메이션 시나리오.</p></div></li>
-        </ul>
-        <button class="btn" type="button" data-contact="coprod">공동 제작 문의</button>
       </div>
     </section>
 
@@ -201,7 +215,7 @@
 
     <section class="partners" aria-labelledby="part-c">
       <h2 id="part-c">파트너</h2>
-      <ul data-partners="content"></ul>
+      <div class="pgs" data-partners="content"></div>
     </section>
 
     <section class="offers" aria-labelledby="offers-h">
@@ -210,6 +224,7 @@
         <button type="button" data-contact="film"><strong>영화</strong><span>장편과 단편의 기획, 촬영, 후반작업</span><i>문의</i></button>
         <button type="button" data-contact="film"><strong>애니메이션</strong><span>2D·3D 스타일 시리즈와 단편, 더빙 연출</span><i>문의</i></button>
         <button type="button" data-contact="ad"><strong>광고·브랜드 필름</strong><span>제품 광고, 기업 홍보영상, 3D 합성 광고</span><i>문의</i></button>
+        <button type="button" data-contact="short"><strong>AI 인플루언서·숏드라마</strong><span>숏폼 릴스 정기 제작, 세로형 시리즈, 브랜드 협업</span><i>문의</i></button>
         <button type="button" data-contact="event"><strong>전시·이벤트</strong><span>국내외 행사 기획, 공간 연출, 운영 대행</span><i>문의</i></button>
         <button type="button" data-contact="coprod"><strong>공동 제작·투자</strong><span>장편영화와 오리지널 IP 공동 개발</span><i>문의</i></button>
         <button type="button" data-contact="consult"><strong>제작 컨설팅</strong><span>AI 제작 파이프라인 도입과 실무 자문</span><i>문의</i></button>
@@ -247,9 +262,9 @@
 
 <noscript><style>.view{position:static!important;display:block!important;height:auto!important}</style></noscript>
 <script>document.write('<script src="data/site-data.js?t=' + Math.floor(Date.now() / 60000) + '"><\/script>')</script>
-<script src="js/mini.js?v=6"></script>
-<script src="js/wipe.js?v=6"></script>
-<script src="js/hall.js?v=6"></script>
-<script src="js/main.js?v=6"></script>
+<script src="js/mini.js?v=7"></script>
+<script src="js/wipe.js?v=7"></script>
+<script src="js/hall.js?v=7"></script>
+<script src="js/main.js?v=7"></script>
 </body>
 </html>
