@@ -8,16 +8,16 @@
   const ST = JA ? { '진행 중': '開催中', '모집 중': '募集中', '준비 중': '準備中', '예정': '予定' } : {};
   const T = JA ? {
     none: '現在、募集はありません。お問い合わせいただければ、次回の募集時にご連絡します。', retail: '流通事業', content: 'コンテンツ事業', flip: 'へ切り替える', corp: 'PLAYUS Co., Ltd.', admin: '',
-    tHome: 'PLAYUS | 日本での流通とAI映像制作', tRetail: '流通事業 | PLAYUS', tContent: 'コンテンツ事業 | PLAYUS', cliff: '断崖', tower: 'ビル', flat: '一覧で見る', deep: '空間で見る', cover: '元の映像に戻す', peel: '完成版だけを見る',
+    lanes: { retail: '流通', content: 'コンテンツ', edu: '教育' }, tHome: 'PLAYUS | 日本での流通とAI映像制作', tRetail: '流通事業 | PLAYUS', tContent: 'コンテンツ事業 | PLAYUS', cliff: '断崖', tower: 'ビル', flat: '一覧で見る', deep: '空間で見る', cover: '元の映像に戻す', peel: '完成版だけを見る',
     privacy: 'ご記入いただいた情報は、お問い合わせへの回答にのみ使用します。', mail: 'ボタンを押すとメールアプリが開き、内容が入力されます。開かない場合は内容をコピーして ', to: ' までお送りください。', send: '送信する',
-    groups: { kbrand: '日本・海外に進出する韓国ブランド', jbrand: '韓国で紹介した日本ブランド', media: '放送', brand: '企業・ブランド', public: '公共・機関', place: '会場・流通' }, mediaNote: 'tvN、SBS、YTNは代表の放送ディレクターとしての制作参加歴です。',
+    groups: { media: '放送', brand: '企業・ブランド', public: '公共・機関' }, mediaNote: 'tvN、SBS、YTNは代表の放送ディレクターとしての制作参加歴です。',
     kind: 'お問い合わせの種類', name: 'お名前', email: 'メールアドレス', body: '内容', check: '次の項目をご確認ください: ', subj: '[ホームページ] ', co: '会社・ブランド', tel: '電話番号',
     sent1: 'メールアプリで送信すると受付完了です。アプリが開かない場合は内容をコピーして ', ok: 'お問い合わせを送信しました。ご記入のメールアドレスにご連絡します。', fail: '送信できませんでした。内容をコピーして ', copied: 'コピーしました。', nocopy: 'コピーできませんでした。内容を選択してコピーしてください。',
   } : {
     none: '지금은 열려 있는 공고가 없습니다. 문의를 남기면 다음 모집 때 먼저 연락드립니다.', retail: '유통사업', content: '콘텐츠사업', flip: ' 보기', corp: '주식회사 플레이어스', admin: '관리자',
-    tHome: '플레이어스 PLAYUS | 일본 유통과 AI 영상 제작', tRetail: '유통사업 | 플레이어스 PLAYUS', tContent: '콘텐츠사업 | 플레이어스 PLAYUS', cliff: '절벽', tower: '빌딩', flat: '목록으로 보기', deep: '공간으로 보기', cover: '원본 다시 덮기', peel: '완성본만 보기',
+    lanes: { retail: '유통', content: '콘텐츠', edu: '교육' }, tHome: '플레이어스 PLAYUS | 일본 유통과 AI 영상 제작', tRetail: '유통사업 | 플레이어스 PLAYUS', tContent: '콘텐츠사업 | 플레이어스 PLAYUS', cliff: '절벽', tower: '빌딩', flat: '목록으로 보기', deep: '공간으로 보기', cover: '원본 다시 덮기', peel: '완성본만 보기',
     privacy: '적어 주신 정보는 문의에 답변하는 데만 사용합니다.', mail: '버튼을 누르면 메일 앱이 열리고, 적은 내용이 채워집니다. 열리지 않으면 내용을 복사해 ', to: ' 로 보내 주세요.', send: '문의 보내기',
-    groups: { kbrand: '일본·해외 유통에 참여한 국내 브랜드', jbrand: '국내에 소개한 일본 브랜드', media: '방송', brand: '기업·브랜드', public: '공공·기관', place: '공간·유통' }, mediaNote: 'tvN, SBS, YTN은 대표의 방송 PD 제작 참여 이력입니다.',
+    groups: { media: '방송', brand: '기업·브랜드', public: '공공·기관' }, mediaNote: 'tvN, SBS, YTN은 대표의 방송 PD 제작 참여 이력입니다.',
     kind: '문의 종류', name: '이름', email: '이메일', body: '내용', check: '다음 항목을 확인해 주세요: ', subj: '[홈페이지 문의] ', co: '회사/브랜드', tel: '연락처',
     sent1: '메일 앱에서 보내기를 눌러야 접수됩니다. 앱이 열리지 않았다면 내용을 복사해 ', ok: '문의를 보냈습니다. 적어 주신 이메일로 답변드리겠습니다.', fail: '전송되지 않았습니다. 내용을 복사해 ', copied: '복사했습니다. ', nocopy: '복사하지 못했습니다. 내용을 직접 선택해 복사해 주세요.',
   };
@@ -61,16 +61,24 @@
     if (!list.length) { box.closest('section').hidden = true; return; }
     Object.keys(T.groups).concat('').forEach(g => {
       const L = list.filter(p => (T.groups[p.group] ? p.group : '') === g); if (!L.length) return;
-      const row = el('div', 'pg'), hd = el('div', 'pg-h'), ul = el('ul'); if (g) hd.append(el('h3', '', T.groups[g])); if (g === 'media') hd.append(el('p', '', T.mediaNote)); row.append(hd, ul); box.append(row);
+      const row = el('div', g ? 'pg' : 'pg all'), hd = el('div', 'pg-h'), ul = el('ul'); if (g) hd.append(el('h3', '', T.groups[g])); if (g === 'media') hd.append(el('p', '', T.mediaNote)); if (g) row.append(hd); row.append(ul); box.append(row);
       L.forEach(p => { const li = el('li'); if (p.logo) { const i = el('img'); i.src = /^data:/.test(p.logo) ? p.logo : BASE + p.logo; i.alt = p.name; i.loading = 'lazy'; i.onerror = () => i.replaceWith(el('b', '', p.name)); i.onload = () => { const k = i.naturalWidth / i.naturalHeight; i.style.width = Math.round(Math.min(Math.sqrt((k > 1.6 ? 9000 : 6400) * k), 176)) + 'px'; }; li.append(i); } else li.append(el('b', '', p.name)); ul.append(li); });
     });
   });
+
+  /* ── 로드맵 ── */
+  Object.keys(T.lanes).forEach(k => {
+    const L = (S.roadmap || []).filter(r => r.show !== false && r.area === k && !(JA && !(r.ja && r.ja.title))).map(tr); if (!L.length) return;
+    const d = el('div', 'lane lane-' + k), o = el('ol'), h = el('h3'), a = el('a', '', T.lanes[k]); a.href = k === 'retail' ? '#retail' : '#content'; if (k === 'edu') a.dataset.to = 'edu'; h.append(a);
+    L.forEach(r => { const li = el('li'); li.append(el('span', '', r.when), el('b', '', r.title)); if (r.body) li.append(el('p', '', r.body)); o.append(li); }); d.append(h, o); $('#lanes').append(d);
+  });
+  if (!$('#lanes').children.length) $('#road').hidden = true;
 
   /* ── 미니어처 무대 ── */
   MINI.base = BASE;
   const minis = {}, LOW = innerWidth < 761;
   function mini(key, id, opt) {
-    const cv = $('#' + id), box = cv.closest('section,main'); let m;
+    const cv = $('#' + id), box = cv.closest((opt.box ? opt.box + ',' : '') + 'section,main'); let m;
     try { m = new Mini(cv, { still: REDUCED, ...opt }); } catch (_) { box.classList.add('no3d'); return null; }
     cv.addEventListener('minidead', () => box.classList.add('no3d'));
     minis[key] = m; m.opened = m.open().then(() => { box.classList.add('ready3d'); return m; }).catch(() => box.classList.add('no3d'));
@@ -83,15 +91,15 @@
   function openHome() {
     if (minis.home !== undefined) return; minis.home = null;
     const m = mini('home', 'mini-home', {
-      par: .32, sets: [{ name: 'popup' }, { name: 'studio' }], cam: { pitch: .36, yaw: 0, dist: 20, tx: 0, ty: 0, tz: .9, fov: 26 }, arc: { n: 24, r: 12.5, gap: .028, h: 1.74, y: -6, z: 1.32, speed: .014, order: [0, 1, 4, 3, 2, 7, 6, 5] },
+      par: .32, sets: [{ name: 'popup' }, { name: 'studio' }], cam: { pitch: .36, yaw: 0, dist: 20, tx: 0, ty: 0, tz: .9, fov: 26 }, arc: { n: 24, r: 12.5, gap: .028, h: 1.74, y: -6, z: 1.32, speed: .014, order: [0, 5, 1, 8, 3, 9, 11, 2] },
       layout(m, w, h) {
-        const tall = w < 761 || w / h < .85; m.tall = tall; $('#view-home').classList.toggle('tall', tall);
+        const tall = w < 761 || w / h < .85; m.tall = tall; $('#home-top').classList.toggle('tall', tall);
         const P = tall ? [{ x: 0, y: 0, z: w > 600 ? 2.05 : 2.25 }, { x: 0, y: 0, z: -2.75 }] : [{ x: -2.72, y: 0, z: 0 }, { x: 2.72, y: 0, z: 0 }];
         m.o.sets.forEach((s, i) => Object.assign(s, P[i])); m.items.forEach((s, i) => Object.assign(s, P[i])); Object.assign(m.o.arc, tall ? { z: -.42, s: .72 } : { z: 1.32, s: 1 });
         const H = Math.max(h, 360), wh = tall ? 8.3 * H / Math.max(200, H - 318) : 7.6 * H / (H - 72), c = tall ? { pitch: .3, tz: .92 } : { pitch: .36, tz: 1.09 + Math.max(0, 72 / H - .084) * wh }; both(m, { ...c, dist: fit(m.cam, w, h, tall ? (w > 600 ? 9 : 6) : 13, wh) });
       },
     });
-    if (m) m.opened.then(() => { m.run(cur === 'home'); m.pop(0); setTimeout(() => m.pop(1), 260); });
+    if (m) m.opened.then(() => { homeRun(); m.pop(0); setTimeout(() => m.pop(1), 260); });
     $$('.door').forEach((d, i) => { const on = v => () => { if (!m || busy) return; m.focus = v ? i : -1; if (!m.tall) m.goal.tx = v ? (i ? .18 : -.18) : 0; m.kick(); }; d.addEventListener('pointerenter', on(true)); d.addEventListener('pointerleave', on(false)); d.addEventListener('focus', on(true)); d.addEventListener('blur', on(false)); });
   }
   function watch(m, el, once) { new IntersectionObserver(e => { const v = e[0].isIntersecting; m.run(v); if (v && once) m.opened.then(() => m.pop(0)); }, { threshold: .08 }).observe(el); }
@@ -140,6 +148,9 @@
       E = mini('event', 'mini-event', { sets: [{ name: 'event' }], cam: { pitch: .36, yaw: -.35, dist: 14, tx: 0, ty: 0, tz: .95, fov: 26 }, layout(m, w, h) { both(m, { dist: fit(m.cam, w, h, 6.5, 5) }); } });
       if (L) { watch(L, line); L.opened.then(walk); } if (E) watch(E, $('#mini-event'), true); }, { root: V, rootMargin: '120% 0px' }); near.observe(line);
     stage('nextC', 'next-c', ['cinema', 'creator', 'drama', 'writers'], V);
+    /* 교육 */
+    const eb = $('#edu'), ev = $('.book video'); const eo = new IntersectionObserver(e => { if (!e[0].isIntersecting) return; eo.disconnect(); if (REDUCED) { $('.edu-top').classList.add('no3d'); return; } const m = mini('edu', 'mini-edu', { box: '.edu-top', sets: [{ name: 'klass' }], cam: { pitch: .38, yaw: .32, dist: 14, tx: 0, ty: 0, tz: .85, fov: 26 }, layout(m, w, h) { both(m, { dist: fit(m.cam, w, h, 6.4, 4.8) }); } }); if (m) watch(m, $('#mini-edu'), true); }, { root: V, rootMargin: '100% 0px' }); eo.observe(eb);
+    if (!REDUCED) new IntersectionObserver(e => { if (e[0].isIntersecting) { if (!ev.src) ev.src = ev.dataset.play.replace(/^/, BASE); ev.play().catch(() => {}); } else if (ev.src) ev.pause(); }, { root: V }).observe(ev);
     /* 공정 사이를 카메라가 이동 */
     function walk() {
       const len = line.offsetHeight - V.clientHeight, p = Math.min(1, Math.max(0, (V.scrollTop - line.offsetTop) / len)) * 3, i = Math.min(3, Math.round(p));
@@ -155,7 +166,9 @@
   const titles = { home: T.tHome, retail: T.tRetail, content: T.tContent };
   let cur = 'home', busy = false, pending = null, scrollTo = null;
   const corner = $('#corner');
-  const parse = () => { const h = location.hash.slice(1); return views[h] ? h : 'home'; };
+  /* #content/edu 처럼 뒤에 붙은 이름은 그 자리로, #retail/c:popup 은 문의 창으로 */
+  const parse = () => { const [h, to] = location.hash.slice(1).split('/'); if (views[h] && to) scrollTo = to; return views[h] ? h : 'home'; };
+  const homeRun = () => { if (minis.home) minis.home.run(cur === 'home' && views.home.scrollTop < innerHeight * .96); };
 
   function settle(k) {
     cur = k; document.body.classList.remove('solid'); document.body.dataset.view = k; document.title = titles[k];
@@ -163,10 +176,10 @@
     $$('[data-nav]').forEach(a => a.dataset.nav === k ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
     const o = k === 'retail' ? 'content' : 'retail';
     corner.href = '#' + o; $('span', corner).textContent = T[o].replace('コンテンツ事業', 'コンテンツ'); corner.setAttribute('aria-label', T[o] + T.flip);
-    if (minis.home) minis.home.run(k === 'home'); if (k === 'home') openHome(); else if (k === 'retail') openRetail(); else openContent(); halls.forEach(h => h.kick());
+    homeRun(); if (k === 'home') openHome(); else if (k === 'retail') openRetail(); else openContent(); halls.forEach(h => h.kick());
     $$('[data-lang]').forEach(a => { a.href = a.dataset.lang + (k === 'home' ? '' : '#' + k); });
   }
-  function jump() { if (scrollTo) { const t = $('.' + scrollTo, views[cur]); scrollTo = null; if (t) views[cur].scrollTop = t.offsetTop - 40; } }
+  function jump() { if (scrollTo) { const n = scrollTo; scrollTo = null; if (n.startsWith('c:')) { const b = el('button'); b.dataset.contact = n.slice(2); document.body.append(b); b.click(); b.remove(); return; } const t = $('.' + n, views[cur]); if (t) views[cur].scrollTop = t.offsetTop - 40; } }
 
   /* 뒤집힌 뒤 빈 그림이 보이지 않도록 첫 그림을 미리 준비 */
   const warmed = {};
@@ -206,11 +219,13 @@
     scrollTo = a.dataset.to || null;
     if (k === cur) { e.preventDefault(); if (scrollTo) jump(); else views[cur].scrollTo({ top: 0, behavior: REDUCED ? 'auto' : 'smooth' }); }
   });
-  { const k = parse(); if (k !== 'home') { views.home.hidden = true; views[k].hidden = false; } settle(k); }
+  { const k = parse(); if (k !== 'home') { views.home.hidden = true; views[k].hidden = false; } settle(k); if (scrollTo) setTimeout(jump, 60); }
 
   /* 스크롤하면 메뉴 뒤에 바탕을 깔아 글자가 겹치지 않게 함 */
-  const bar = () => document.body.classList.toggle('solid', cur !== 'home' && views[cur].scrollTop > 30);
+  const bar = () => document.body.classList.toggle('solid', cur === 'home' ? views.home.scrollTop > $('#road').offsetTop - 70 : views[cur].scrollTop > 30);
   order.forEach(k => views[k].addEventListener('scroll', bar, { passive: true })); bar();
+  views.home.addEventListener('scroll', homeRun, { passive: true }); $('#more').addEventListener('click', () => views.home.scrollTo({ top: $('#intro').offsetTop + innerHeight * .9, behavior: REDUCED ? 'auto' : 'smooth' }));
+  new Intro($('#intro'), views.home, REDUCED, BASE);
 
   halls.push(new Hall($('#hall-c'), views.content, T));
 

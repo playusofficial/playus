@@ -69,7 +69,7 @@
     return d;
   }
   const head = (t, label, make, list) => el('div', { class: 'top' }, el('p', { class: 'note', text: t }), el('button', { type: 'button', text: label, onclick: () => { const n = make(); list.unshift(n); opened = n; draw(); mark(); } }));
-  const AREA = { retail: '유통사업', content: '콘텐츠사업' }, AREA3 = { ...AREA, both: '두 곳 모두' }, GROUP = { kbrand: '일본·해외 유통 국내 브랜드', jbrand: '국내 소개 일본 브랜드', media: '방송', brand: '기업·브랜드', public: '공공·기관', place: '공간·유통' };
+  const AREA = { retail: '유통사업', content: '콘텐츠사업' }, AREA3 = { ...AREA, both: '두 곳 모두' }, GROUP = { '': '묶음 없음 (유통 파트너)', media: '방송', brand: '기업·브랜드', public: '공공·기관' }, LANE = { retail: '유통', content: '콘텐츠', edu: '교육' };
 
   const panels = {
     notices(p) {
@@ -97,6 +97,11 @@
       const L = data.records;
       p.append(head('최근 기록을 위에 둡니다.', '기록 추가', () => ({ date: '', place: '', what: '', ja: {} }), L));
       L.forEach((n, i) => p.append(item(L, i, n.place, n.date, [field('날짜', n, 'date', { ph: '예: 2027.3.1 – 14' }), field('장소 (도시 이름을 넣으면 지도에서 그곳으로 이동합니다)', n, 'place'), field('내용', n, 'what', { wide: true }), el('h3', { text: '일본어 화면' }), field('장소', sub(n, 'ja'), 'place'), field('내용', n.ja, 'what'), el('label', { class: 'wide', text: '사진 또는 포스터 (선택)' }, el('input', { type: 'file', accept: 'image/png,image/jpeg,image/webp', onchange: e => logo(e.target.files[0], n, 'image') }))], n.image ? el('img', { src: pics[n.image] ? pics[n.image].url : n.image, alt: '' }) : null)));
+    },
+    roadmap(p) {
+      const L = data.roadmap = data.roadmap || [];
+      p.append(head('첫 화면을 내리면 나오는 2027 로드맵입니다. 공개해도 되는 일정만 적어 주세요.', '일정 추가', () => ({ show: true, area: 'retail', when: '', title: '', body: '', ja: {} }), L));
+      L.forEach((n, i) => p.append(item(L, i, n.title, LANE[n.area] + ', ' + n.when, [field('홈페이지에 보이기', n, 'show', { type: 'checkbox', def: true }), field('구분', n, 'area', { options: LANE }), field('시기', n, 'when', { ph: '예: 3월, 연중, 개봉 목표' }), field('제목', n, 'title', { wide: true }), field('설명 (선택)', n, 'body', { wide: true }), el('h3', { text: '일본어 화면 (제목을 비우면 일본어 화면에는 나오지 않습니다)' }), field('시기', sub(n, 'ja'), 'when'), field('제목', n.ja, 'title'), field('설명', n.ja, 'body', { wide: true })])));
     },
     basic(p) {
       const b = el('div', { class: 'body' }, field('문의 받을 이메일', data, 'email', { type: 'email', wide: true }), field('문의 폼 주소 (Formspree 등에서 받은 주소. 비우면 메일 앱이 열립니다)', data, 'formEndpoint', { type: 'url', wide: true, ph: 'https://' }));
@@ -140,7 +145,7 @@
   $('#reset').addEventListener('click', () => { if (confirm('저장하지 않은 내용을 모두 되돌릴까요?')) { data = copy(base); Object.keys(pics).forEach(k => delete pics[k]); opened = null; draw(); mark(); } });
   $('#preview').addEventListener('click', () => {
     const d = copy(data); d.partners.forEach(n => { if (pics[n.logo]) n.logo = pics[n.logo].url; }); d.records.forEach(n => { if (pics[n.image]) n.image = pics[n.image].url; });
-    try { localStorage.setItem('playus-draft', JSON.stringify(d)); window.open('index.html?preview#' + (tab === 'partners' ? 'content' : 'retail'), '_blank'); } catch (_) { mark('이 브라우저에서는 미리보기를 열 수 없습니다.'); }
+    try { localStorage.setItem('playus-draft', JSON.stringify(d)); window.open('index.html?preview#' + (tab === 'partners' ? 'content' : tab === 'roadmap' ? 'home/road' : 'retail'), '_blank'); } catch (_) { mark('이 브라우저에서는 미리보기를 열 수 없습니다.'); }
   });
 
   let saved = ''; try { saved = sessionStorage.getItem(KEY) || localStorage.getItem(KEY) || ''; } catch (_) {}
