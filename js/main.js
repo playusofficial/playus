@@ -10,14 +10,14 @@
     none: '現在、募集はありません。お問い合わせいただければ、次回の募集時にご連絡します。', retail: '流通事業', content: 'コンテンツ事業', flip: 'へ切り替える', corp: 'PLAYUS Co., Ltd.', admin: '',
     tHome: 'PLAYUS | 日本での流通とAI映像制作', tRetail: '流通事業 | PLAYUS', tContent: 'コンテンツ事業 | PLAYUS', cliff: '断崖', tower: 'ビル', flat: '一覧で見る', deep: '空間で見る', cover: '元の映像に戻す', peel: '完成版だけを見る',
     privacy: 'ご記入いただいた情報は、お問い合わせへの回答にのみ使用します。', mail: 'ボタンを押すとメールアプリが開き、内容が入力されます。開かない場合は内容をコピーして ', to: ' までお送りください。', send: '送信する',
-    groups: { media: '放送', brand: '企業・ブランド', public: '公共・機関', place: '会場・流通' }, mediaNote: 'tvN、SBS、YTNは代表の放送ディレクターとしての制作参加歴です。',
+    groups: { kbrand: '日本・海外に進出する韓国ブランド', jbrand: '韓国で紹介した日本ブランド', media: '放送', brand: '企業・ブランド', public: '公共・機関', place: '会場・流通' }, mediaNote: 'tvN、SBS、YTNは代表の放送ディレクターとしての制作参加歴です。',
     kind: 'お問い合わせの種類', name: 'お名前', email: 'メールアドレス', body: '内容', check: '次の項目をご確認ください: ', subj: '[ホームページ] ', co: '会社・ブランド', tel: '電話番号',
     sent1: 'メールアプリで送信すると受付完了です。アプリが開かない場合は内容をコピーして ', ok: 'お問い合わせを送信しました。ご記入のメールアドレスにご連絡します。', fail: '送信できませんでした。内容をコピーして ', copied: 'コピーしました。', nocopy: 'コピーできませんでした。内容を選択してコピーしてください。',
   } : {
     none: '지금은 열려 있는 공고가 없습니다. 문의를 남기면 다음 모집 때 먼저 연락드립니다.', retail: '유통사업', content: '콘텐츠사업', flip: ' 보기', corp: '주식회사 플레이어스', admin: '관리자',
     tHome: '플레이어스 PLAYUS | 일본 유통과 AI 영상 제작', tRetail: '유통사업 | 플레이어스 PLAYUS', tContent: '콘텐츠사업 | 플레이어스 PLAYUS', cliff: '절벽', tower: '빌딩', flat: '목록으로 보기', deep: '공간으로 보기', cover: '원본 다시 덮기', peel: '완성본만 보기',
     privacy: '적어 주신 정보는 문의에 답변하는 데만 사용합니다.', mail: '버튼을 누르면 메일 앱이 열리고, 적은 내용이 채워집니다. 열리지 않으면 내용을 복사해 ', to: ' 로 보내 주세요.', send: '문의 보내기',
-    groups: { media: '방송', brand: '기업·브랜드', public: '공공·기관', place: '공간·유통' }, mediaNote: 'tvN, SBS, YTN은 대표의 방송 PD 제작 참여 이력입니다.',
+    groups: { kbrand: '일본·해외 유통에 참여한 국내 브랜드', jbrand: '국내에 소개한 일본 브랜드', media: '방송', brand: '기업·브랜드', public: '공공·기관', place: '공간·유통' }, mediaNote: 'tvN, SBS, YTN은 대표의 방송 PD 제작 참여 이력입니다.',
     kind: '문의 종류', name: '이름', email: '이메일', body: '내용', check: '다음 항목을 확인해 주세요: ', subj: '[홈페이지 문의] ', co: '회사/브랜드', tel: '연락처',
     sent1: '메일 앱에서 보내기를 눌러야 접수됩니다. 앱이 열리지 않았다면 내용을 복사해 ', ok: '문의를 보냈습니다. 적어 주신 이메일로 답변드리겠습니다.', fail: '전송되지 않았습니다. 내용을 복사해 ', copied: '복사했습니다. ', nocopy: '복사하지 못했습니다. 내용을 직접 선택해 복사해 주세요.',
   };
@@ -86,7 +86,7 @@
       par: .32, sets: [{ name: 'popup' }, { name: 'studio' }], cam: { pitch: .36, yaw: 0, dist: 20, tx: 0, ty: 0, tz: .9, fov: 26 }, arc: { n: 24, r: 12.5, gap: .028, h: 1.74, y: -6, z: 1.32, speed: .014, order: [0, 1, 4, 3, 2, 7, 6, 5] },
       layout(m, w, h) {
         const tall = w < 761 || w / h < .85; m.tall = tall; $('#view-home').classList.toggle('tall', tall);
-        const P = tall ? [{ x: 0, y: 0, z: 2.35 }, { x: 0, y: 0, z: -2.75 }] : [{ x: -2.72, y: 0, z: 0 }, { x: 2.72, y: 0, z: 0 }];
+        const P = tall ? [{ x: 0, y: 0, z: w > 600 ? 2.05 : 2.25 }, { x: 0, y: 0, z: -2.75 }] : [{ x: -2.72, y: 0, z: 0 }, { x: 2.72, y: 0, z: 0 }];
         m.o.sets.forEach((s, i) => Object.assign(s, P[i])); m.items.forEach((s, i) => Object.assign(s, P[i])); Object.assign(m.o.arc, tall ? { z: -.42, s: .72 } : { z: 1.32, s: 1 });
         const H = Math.max(h, 360), wh = tall ? 8.3 * H / Math.max(200, H - 318) : 7.6 * H / (H - 72), c = tall ? { pitch: .3, tz: .92 } : { pitch: .36, tz: 1.09 + Math.max(0, 72 / H - .084) * wh }; both(m, { ...c, dist: fit(m.cam, w, h, tall ? (w > 600 ? 9 : 6) : 13, wh) });
       },

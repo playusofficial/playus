@@ -69,7 +69,7 @@
     return d;
   }
   const head = (t, label, make, list) => el('div', { class: 'top' }, el('p', { class: 'note', text: t }), el('button', { type: 'button', text: label, onclick: () => { const n = make(); list.unshift(n); opened = n; draw(); mark(); } }));
-  const AREA = { retail: '유통사업', content: '콘텐츠사업' }, AREA3 = { ...AREA, both: '두 곳 모두' }, GROUP = { media: '방송', brand: '기업·브랜드', public: '공공·기관', place: '공간·유통' };
+  const AREA = { retail: '유통사업', content: '콘텐츠사업' }, AREA3 = { ...AREA, both: '두 곳 모두' }, GROUP = { kbrand: '일본·해외 유통 국내 브랜드', jbrand: '국내 소개 일본 브랜드', media: '방송', brand: '기업·브랜드', public: '공공·기관', place: '공간·유통' };
 
   const panels = {
     notices(p) {

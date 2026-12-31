@@ -22,13 +22,13 @@
   const dec = (s, T) => { const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return new T(u.buffer); };
   const loads = {};
   const script = src => loads[src] || (loads[src] = new Promise((ok, no) => { const c = document.createElement('script'); c.src = src; c.onload = ok; c.onerror = no; document.head.append(c); }));
-  MINI.load = n => script(MINI.base + 'assets/mini/' + n + '.js?v=7');
+  MINI.load = n => script(MINI.base + 'assets/mini/' + n + '.js?v=8');
   const COLS = 2, ROWS = 4;
 
   /* 모든 화면이 함께 쓰는 포트폴리오 영상 한 개 */
   let vid = null, users = 0;
   function reel(on) {
-    if (!vid) { vid = document.createElement('video'); vid.muted = true; vid.loop = true; vid.playsInline = true; vid.setAttribute('playsinline', ''); vid.preload = 'auto'; vid.src = MINI.base + 'assets/video/reel.mp4?v=7'; }
+    if (!vid) { vid = document.createElement('video'); vid.muted = true; vid.loop = true; vid.playsInline = true; vid.setAttribute('playsinline', ''); vid.preload = 'auto'; vid.src = MINI.base + 'assets/video/reel.mp4?v=8'; }
     users += on ? 1 : -1; if (users > 0) vid.play().catch(() => {}); else vid.pause();
   }
 
@@ -58,7 +58,7 @@
       s.scr = this.quads(d.scr); this.items.push(s); return s;
     }
     async open() {
-      await script(MINI.base + 'assets/mini/atlas.js?v=7'); const im = await this.img(MINI.atlas), gl = this.gl;
+      await script(MINI.base + 'assets/mini/atlas.js?v=8'); const im = await this.img(MINI.atlas), gl = this.gl;
       this.atlas = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, this.atlas); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im); [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]].forEach(a => gl.texParameteri(gl.TEXTURE_2D, a[0], a[1]));
       if (this.o.arc) { const a = this.o.arc, L = []; for (let i = 0; i < a.n; i++) { const t0 = (i + a.gap) / a.n * Math.PI * 2, t1 = (i + 1 - a.gap) / a.n * Math.PI * 2, m = 5; for (let j = 0; j < m; j++) L.push({ i, j, m, t0: t0 + (t1 - t0) * j / m, t1: t0 + (t1 - t0) * (j + 1) / m }); } this.arc = this.bent(L, a); }
       await Promise.all(this.o.sets.map(s => this.add(s))); this.items.sort((a, b) => this.o.sets.findIndex(s => s.name === a.name) - this.o.sets.findIndex(s => s.name === b.name)); this.ok = true; if (this.still) this.draw(); this.kick();
