@@ -12,10 +12,12 @@
 <meta property="og:url" content="https://playusofficial.github.io/playus/">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="ko" href="https://playusofficial.github.io/playus/">
+<link rel="alternate" hreflang="ja" href="https://playusofficial.github.io/playus/ja/">
 <link rel="canonical" href="https://playusofficial.github.io/playus/">
 <meta name="theme-color" content="#ededed">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=3">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"주식회사 플레이어스","alternateName":"PLAYUS","url":"https://playusofficial.github.io/playus/","email":"playusofficial@gmail.com","founder":{"@type":"Person","name":"황주현"},"address":[{"@type":"PostalAddress","addressCountry":"KR","addressLocality":"부산광역시 영도구","streetAddress":"와치로 31"},{"@type":"PostalAddress","addressCountry":"JP","addressLocality":"東京都港区赤坂","streetAddress":"赤坂光和ビル 5F"}]}</script>
 </head>
 <body data-view="home">
@@ -27,6 +29,7 @@
     <a href="#retail" data-nav="retail">유통사업</a>
     <a href="#content" data-nav="content">콘텐츠사업</a>
     <button type="button" data-contact="">문의하기</button>
+    <a class="lang" href="ja/" data-lang="ja/index.html" lang="ja" hreflang="ja">日本語</a>
   </nav>
 </header>
 
@@ -129,6 +132,11 @@
       <ol class="records" id="records" reversed></ol>
     </section>
 
+    <section class="partners" aria-labelledby="part-r">
+      <h2 id="part-r">함께한 파트너</h2>
+      <ul data-partners="retail"></ul>
+    </section>
+
     <section class="steps" aria-labelledby="steps-h">
       <h2 id="steps-h">상담부터 정산까지</h2>
       <ol>
@@ -203,7 +211,7 @@
         <video muted loop playsinline preload="none" poster="assets/img/coffee-shop.webp" data-src="assets/video/coffee-loop.mp4" aria-label="커피신공 예고편 장면"></video>
         <img src="assets/img/coffee-poster.webp" alt="커피신공 포스터" loading="lazy">
         <div class="work-text"><h3>커피신공</h3>
-        <p class="fact">AI 애니메이션, 25분, 2026</p>
+        <p class="fact">AI 애니메이션, 25분, 2026, 케이드래곤과 공동 제작</p>
         <p>부산 영도를 배경으로 한 커피 무협 코미디입니다. 실제 배경 촬영과 무술 동작, 지역 배우의 더빙을 AI 제작 과정에 결합했습니다.</p>
         <p class="won">뉴욕국제AI영화제 파이널리스트</p></div>
       </article>
@@ -236,6 +244,11 @@
         </tbody>
       </table></div>
       <p class="who">연출과 제작을 이끄는 황주현 대표는 방송 PD 출신으로, 동서대학교 겸임교수이자 구독자 약 1만 3천 명의 유튜브 채널 AI.PLAYUS 운영자입니다.</p>
+    </section>
+
+    <section class="partners" aria-labelledby="part-c">
+      <h2 id="part-c">함께한 파트너</h2>
+      <ul data-partners="content"></ul>
     </section>
 
     <section class="offers" aria-labelledby="offers-h">
@@ -276,8 +289,8 @@
 </dialog>
 
 <noscript><style>.view{position:static!important;display:block!important;height:auto!important}</style></noscript>
-<script src="data/site-data.js"></script>
-<script src="js/cut.js"></script>
-<script src="js/main.js"></script>
+<script>document.write('<script src="data/site-data.js?t=' + Math.floor(Date.now() / 60000) + '"><\/script>')</script>
+<script src="js/cut.js?v=3"></script>
+<script src="js/main.js?v=3"></script>
 </body>
 </html>
