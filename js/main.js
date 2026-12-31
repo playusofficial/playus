@@ -58,24 +58,56 @@
     list.forEach(p => { const li = el('li'); if (p.logo) { const i = el('img'); i.src = BASE + p.logo; i.alt = p.name; i.loading = 'lazy'; i.onerror = () => i.replaceWith(el('b', '', p.name)); i.onload = () => { const k = i.naturalWidth / i.naturalHeight; i.style.width = Math.round(Math.min(Math.sqrt((k > 1.6 ? 13500 : 9000) * k), 210)) + 'px'; }; li.append(i); } else li.append(el('b', '', p.name)); box.append(li); });
   });
 
-  /* ── 첫 화면: 3D 블록 벽 ── */
-  let space = { run() {} };
-  const home = $('#view-home');
-  async function build() {
-    const local = location.protocol === 'file:';
-    if (local) await new Promise((ok, no) => { const c = el('script'); c.src = BASE + 'js/field-local.js'; c.onload = ok; c.onerror = no; document.head.append(c); });
-    const u = f => local ? window.FIELD_TEX[f] : BASE + f;
-    const f = new Field($('#space'), [
-      { top: u('assets/img/gen-popup.webp'), under: u('assets/img/city-shibuya.webp'), fa: [0.5, 0.6], fb: [0.5, 0.36] },
-      { top: u('assets/video/take-original.jpg'), under: u('assets/video/take-tower.jpg'), fa: [0.5, 0.5], fb: [0.5, 0.5] },
-    ], REDUCED);
-    $('#space').addEventListener('fielddead', () => home.classList.add('still'));
-    await f.ready; space = f; home.classList.add('ready'); f.run(cur === 'home');
-    if (!REDUCED) {
-      home.addEventListener('pointermove', e => { if (!busy) f.point(e.clientX, e.clientY); }); home.addEventListener('pointerdown', e => f.point(e.clientX, e.clientY));
-      home.addEventListener('pointerleave', () => f.leave());
-      $$('.door').forEach((d, i) => d.addEventListener('focus', () => { if (d.matches(':focus-visible')) f.burst(i); }));
+  /* ── 미니어처 무대 ── */
+  MINI.base = BASE;
+  const minis = {}, LOW = innerWidth < 761;
+  function mini(key, id, opt) {
+    const cv = $('#' + id), box = cv.closest('section,main'); let m;
+    try { m = new Mini(cv, { still: REDUCED, ...opt }); } catch (_) { box.classList.add('no3d'); return null; }
+    cv.addEventListener('minidead', () => box.classList.add('no3d'));
+    minis[key] = m; m.opened = m.open().then(() => { box.classList.add('ready3d'); return m; }).catch(() => box.classList.add('no3d'));
+    if (FINE && !REDUCED) box.addEventListener('pointermove', e => m.point(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1));
+    return m;
+  }
+  /* 화면 폭 ww, 높이 wh(세계 단위)가 모두 들어오도록 거리 계산 */
+  const fit = (c, w, h, ww, wh) => { const t = Math.tan(c.fov * Math.PI / 360); return Math.max(ww / 2 / (t * w / h), wh / 2 / t); };
+  const both = (m, o) => { Object.assign(m.goal, o); if (!m.ok || m.still) Object.assign(m.cam, o); };
+  function openHome() {
+    if (minis.home !== undefined) return; minis.home = null;
+    const m = mini('home', 'mini-home', {
+      par: .32, sets: [{ name: 'popup' }, { name: 'studio' }], cam: { pitch: .36, yaw: 0, dist: 20, tx: 0, ty: 0, tz: .9, fov: 26 }, arc: { n: 24, r: 12.5, gap: .028, h: 1.74, y: -6, z: 1.32, speed: .014, order: [0, 1, 4, 3, 2, 7, 6, 5] },
+      layout(m, w, h) {
+        const tall = w < 761 || w / h < .85; m.tall = tall; $('#view-home').classList.toggle('tall', tall);
+        const P = tall ? [{ x: 0, y: 0, z: 2.35 }, { x: 0, y: 0, z: -2.75 }] : [{ x: -2.5, y: 0, z: 0 }, { x: 2.5, y: 0, z: 0 }];
+        m.o.sets.forEach((s, i) => Object.assign(s, P[i])); m.items.forEach((s, i) => Object.assign(s, P[i])); Object.assign(m.o.arc, tall ? { z: -.42, s: .72 } : { z: 1.32, s: 1 });
+        const H = Math.max(h, 360), wh = tall ? 8.1 * H / Math.max(200, H - 318) : 6.87 * H / (H - 72), c = tall ? { pitch: .3, tz: .92 } : { pitch: .36, tz: 1.09 + Math.max(0, 72 / H - .084) * wh }; both(m, { ...c, dist: fit(m.cam, w, h, tall ? 5.9 : 11.9, wh) });
+      },
+    });
+    if (m) m.opened.then(() => { m.run(cur === 'home'); m.pop(0); setTimeout(() => m.pop(1), 260); });
+    $$('.door').forEach((d, i) => { const on = v => () => { if (!m || busy) return; m.focus = v ? i : -1; if (!m.tall) m.goal.tx = v ? (i ? .18 : -.18) : 0; m.kick(); }; d.addEventListener('pointerenter', on(true)); d.addEventListener('pointerleave', on(false)); d.addEventListener('focus', on(true)); d.addEventListener('blur', on(false)); });
+  }
+  function watch(m, el, once) { new IntersectionObserver(e => { const v = e[0].isIntersecting; m.run(v); if (v && once) m.opened.then(() => m.pop(0)); }, { threshold: .08 }).observe(el); }
+  function openRetail() {
+    if (minis.retail !== undefined) return; minis.retail = null;
+    const m = mini('retail', 'mini-retail', { sets: [{ name: 'popup' }], cam: { pitch: .42, yaw: -.42, dist: 14, tx: 0, ty: 0, tz: .85, fov: 26 }, layout(m, w, h) { const top = innerWidth < 761 ? 10 : 84, wh = 4.35 * h / Math.max(120, h - top); both(m, { dist: fit(m.cam, w, h, 6.2, wh), tz: .85 + top / h * wh * .42 }); } });
+    if (m) watch(m, $('#mini-retail'), true);
+  }
+  function openContent() {
+    if (minis.line !== undefined) return; minis.line = null;
+    const wipe = new Wipe($('#wipe'), $('#wipe-cv'), $('#wipe-in'), REDUCED); wipe.set(BASE + 'assets/video/vfx-car.mp4');
+    $$('[data-shot]').forEach(b => b.addEventListener('click', () => { $$('[data-shot]').forEach(c => c.setAttribute('aria-pressed', c === b)); wipe.set(BASE + 'assets/video/vfx-' + b.dataset.shot + '.mp4'); }));
+    const line = $('#line'), V = views.content, steps = $$('.line-steps li'); let L = null, E = null;
+    const near = new IntersectionObserver(e => { if (!e[0].isIntersecting) return; near.disconnect(); if (REDUCED) { line.classList.add('no3d'); $('#view-content .event').classList.add('no3d'); return; }
+      L = mini('line', 'mini-line', { sets: ['writers', 'studio', 'world', 'post'].map((n, i) => ({ name: n, x: i * 9.6, y: (i % 2) * 1.2 })), cam: { pitch: .4, yaw: .3, dist: 15, tx: 0, ty: 0, tz: .7, fov: 26 }, layout(m, w, h) { both(m, { dist: fit(m.cam, w, h, w < 761 ? 6.1 : w < 1001 ? 6.4 : 8.6, w < 761 ? 6 : 5.5) }); m.cam.oy = m.goal.oy = w < 761 ? .04 : w < 1001 ? .02 : .1; m.cam.ox = m.goal.ox = w < 1001 ? 0 : .22; } });
+      E = mini('event', 'mini-event', { sets: [{ name: 'event' }], cam: { pitch: .36, yaw: -.35, dist: 14, tx: 0, ty: 0, tz: .95, fov: 26 }, layout(m, w, h) { both(m, { dist: fit(m.cam, w, h, 6.5, 5) }); } });
+      if (L) { watch(L, line); L.opened.then(walk); } if (E) watch(E, $('#mini-event'), true); }, { root: V, rootMargin: '120% 0px' }); near.observe(line);
+    /* 공정 사이를 카메라가 이동 */
+    function walk() {
+      const len = line.offsetHeight - V.clientHeight, p = Math.min(1, Math.max(0, (V.scrollTop - line.offsetTop) / len)) * 3, i = Math.min(3, Math.round(p));
+      steps.forEach((s, k) => s.classList.toggle('on', k === i)); if (!L || !L.ok) return; const f = Math.floor(p), u = Math.min(1, Math.max(0, (p - f - .3) / .4)), q = f + u * u * (3 - 2 * u);
+      L.goal.tx = q * 9.6; L.goal.ty = 1.2 * (1 - Math.abs((q % 2) - 1)); L.goal.yaw = .3 - .1 * q; if (V.scrollTop > line.offsetTop - V.clientHeight * .55) { L.pop(i); if (u > .3) L.pop(Math.min(3, f + 1)); } L.items.forEach((s, k) => { s.hide = Math.abs(k - q) > .97; }); L.kick();
     }
+    V.addEventListener('scroll', walk, { passive: true }); addEventListener('resize', walk); walk();
   }
   const halls = [];
 
@@ -92,7 +124,7 @@
     $$('[data-nav]').forEach(a => a.dataset.nav === k ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
     const o = k === 'retail' ? 'content' : 'retail';
     corner.href = '#' + o; $('span', corner).textContent = T[o].replace('コンテンツ事業', 'コンテンツ'); corner.setAttribute('aria-label', T[o] + T.flip);
-    space.run(k === 'home'); halls.forEach(h => h.kick());
+    if (minis.home) minis.home.run(k === 'home'); if (k === 'home') openHome(); else if (k === 'retail') openRetail(); else openContent(); halls.forEach(h => h.kick());
     $$('[data-lang]').forEach(a => { a.href = a.dataset.lang + (k === 'home' ? '' : '#' + k); });
   }
   function jump() { if (scrollTo) { const t = $('.' + scrollTo, views[cur]); scrollTo = null; if (t) views[cur].scrollTop = t.offsetTop - 40; } }
@@ -101,7 +133,7 @@
   const warmed = {};
   function warm(k) {
     if (k === 'home') return Promise.resolve();
-    return warmed[k] || (warmed[k] = Promise.all(({ retail: $$('.fold img', views.retail).slice(0, 6).map(i => i.getAttribute('src')), content: [BASE + 'assets/video/take-original.jpg', BASE + 'assets/video/take-tower.jpg'] })[k].map(u => { const i = new Image(); i.src = u; return i.decode().catch(() => {}); })));
+    if (k === 'retail') MINI.load('popup').catch(() => {}); return warmed[k] || (warmed[k] = Promise.all([BASE + (k === 'retail' ? 'assets/mini/none' : 'assets/video/vfx-car.jpg')].filter(u => !/none$/.test(u)).map(u => { const i = new Image(); i.src = u; return i.decode().catch(() => {}); })));
   }
   document.addEventListener('pointerover', e => { const a = e.target.closest && e.target.closest('a[href="#retail"],a[href="#content"]'); if (a) warm(a.getAttribute('href').slice(1)); }, { passive: true });
 
@@ -117,7 +149,7 @@
       const ready = Promise.race([warm(k), new Promise(z => setTimeout(z, 1200))]);
       await A.animate([{ transform: 'translateZ(0) rotateY(0deg)', filter: 'brightness(1)' }, { transform: mid(90 * s), filter: 'brightness(.55)' }], { duration: 520, easing: 'cubic-bezier(.55,.05,.85,.5)', fill: 'forwards' }).finished;
       await ready;
-      A.hidden = true; B.hidden = false; B.scrollTop = 0; settle(k); jump(); initCuts();
+      A.hidden = true; B.hidden = false; B.scrollTop = 0; settle(k); jump();
       A.getAnimations().forEach(a => a.cancel());
       await B.animate([{ transform: mid(-90 * s), filter: 'brightness(.55)' }, { transform: 'translateZ(0) rotateY(0deg)', filter: 'brightness(1)' }], { duration: 760, easing: 'cubic-bezier(.12,.6,.2,1)' }).finished;
       document.body.classList.remove('flipping');
@@ -141,23 +173,7 @@
   const bar = () => document.body.classList.toggle('solid', cur !== 'home' && views[cur].scrollTop > 30);
   order.forEach(k => views[k].addEventListener('scroll', bar, { passive: true })); bar();
 
-  build().catch(() => home.classList.add('still'));
   halls.push(new Hall($('#hall-r'), views.retail, T), new Hall($('#hall-c'), views.content, T));
-
-  /* ── 병풍 ── */
-  const folds = $$('.fold');
-  folds.forEach(f => { const on = () => folds.forEach(g => g.classList.toggle('on', g === f)); f.addEventListener('pointerenter', on); f.addEventListener('click', on); });
-
-  initCuts();
-  const takeCut = () => { initCuts(); return Cuts.get($('#take')); }, peel = $('#peel');
-  $$('[data-take]').forEach(b => b.addEventListener('click', () => {
-    const take = takeCut(); if (!take) return;
-    $$('[data-take]').forEach(c => c.setAttribute('aria-pressed', c === b)); take.touched = true;
-    $('#take-where').textContent = b.dataset.take === 'cliff' ? T.cliff : T.tower;
-    take.setUnder(BASE + 'assets/video/take-' + b.dataset.take + '.mp4');
-    if (!take.peelT) take.cut(0, take.h * 0.35, take.w, take.h * 0.6);
-  }));
-  peel.addEventListener('click', () => { const on = peel.getAttribute('aria-pressed') !== 'true'; peel.setAttribute('aria-pressed', on); peel.textContent = on ? T.cover : T.peel; const take = takeCut(); if (take) take.setPeel(on); });
 
   /* ── 문의 ── */
   const dlg = $('#contact'), form = $('#contact-form'), types = $('#types'), err = $('#contact-err'), note = $('#contact-note'), send = $('#send');
