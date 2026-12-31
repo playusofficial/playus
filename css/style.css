@@ -110,15 +110,14 @@ ul,ol{list-style:none;padding:0}
 .hall-head{position:absolute;z-index:200;inset:auto var(--pad) clamp(20px,4vh,40px);display:flex;justify-content:space-between;align-items:end;gap:20px;pointer-events:none}
 .hall-head h2{font-size:clamp(26px,3vw,46px)}
 .hall-flat{white-space:nowrap;pointer-events:auto;background:none;border:0;border-bottom:2px solid currentColor;padding:4px 0;font-weight:600;font-size:15px;cursor:pointer;margin-right:clamp(80px,11vw,150px)}
-.hall-floor{position:absolute;left:-150%;right:-150%;top:86%;height:4200px;transform-origin:50% 0;transform:rotateX(90deg) translateY(-3000px);background:repeating-linear-gradient(90deg,#0000 0 238px,#a9a9a9 238px 240px) 50% 0,repeating-linear-gradient(0deg,#0000 0 238px,#a9a9a9 238px 240px);-webkit-mask-image:linear-gradient(transparent 4%,#000 60%);mask-image:linear-gradient(transparent 4%,#000 60%)}
-.content .hall-floor{background-image:repeating-linear-gradient(90deg,#0000 0 238px,#4c4c4c 238px 240px),repeating-linear-gradient(0deg,#0000 0 238px,#4c4c4c 238px 240px)}
+.hall-floor{position:absolute;inset:0;width:100%;height:100%}
 .hall-track{position:absolute;inset:0;transform-style:preserve-3d}
 .hall-track>li{position:absolute;left:50%;top:46%;will-change:transform,opacity}
 .hall-text{transition:opacity .3s}.hall:not(.flat) li:not([data-near]) .hall-text{opacity:0}
 .hall-text h3{font-size:clamp(28px,3.6vw,58px);letter-spacing:-.05em}
 .hall-w .hall-track>li{width:min(64vw,102vh)}
 .hall-w video{width:100%;aspect-ratio:16/9;object-fit:cover;background:#111}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;aspect-ratio:16/9}.pair img{width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.pair{display:grid;grid-template:minmax(0,1fr)/1fr 1fr;overflow:hidden;gap:12px;aspect-ratio:16/9}.pair img{width:100%;height:100%;object-fit:cover;object-position:50% 62%}
 .hall-w .hall-text{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:2px 32px;padding-top:16px;line-height:1.55}
 .hall-w .hall-text h3{grid-row:1/6}
 .fact{color:#a6a6a6}
