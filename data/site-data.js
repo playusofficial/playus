@@ -81,21 +81,59 @@ window.SITE = {
     },
     {
       "show": true,
+      "home": false,
+      "area": "retail",
+      "status": "준비 중",
+      "title": "히말라야 제품 일본 온라인 런칭",
+      "when": "2027년 예정",
+      "start": "",
+      "end": "",
+      "body": "히말라야 제품의 일본 온라인 판매를 준비하고 있습니다. 판매 채널과 프로모션 협업 제안을 받습니다.",
+      "button": "협업 제안",
+      "contact": "japan",
+      "ja": {
+        "title": "ヒマラヤ製品の日本オンライン発売",
+        "when": "2027年予定",
+        "body": "ヒマラヤ製品の日本でのオンライン販売を準備しています。販路やプロモーションのご提案を受け付けています。",
+        "button": "協業のご提案"
+      }
+    },
+    {
+      "show": true,
       "home": true,
       "area": "content",
       "status": "진행 중",
-      "title": "2027 AI 장편영화",
+      "title": "극장 개봉 AI 장편영화",
       "when": "기획 중",
       "start": "",
       "end": "",
-      "body": "할리우드 제작사와 기획 중인 극장용 장편입니다. 배우 실사 촬영과 스튜디오 세트를 기반으로 제작하며, 공동 제작사와 투자사를 모집합니다.",
+      "body": "호러와 SF 장르의 장편을 극장 개봉 목표로 준비하고 있습니다. 공동 제작사와 투자사, 배급사의 제안을 받습니다.",
       "button": "공동 제작 제안",
       "contact": "coprod",
       "ja": {
-        "title": "2027年 AI長編映画",
+        "title": "劇場公開を目指すAI長編映画",
         "when": "企画中",
-        "body": "ハリウッドの制作会社と企画中の劇場用長編です。俳優の実写撮影とスタジオセットを基盤に制作します。共同制作会社と出資会社を募集しています。",
+        "body": "ホラーとSFの長編を、劇場公開を目標に準備しています。共同制作・出資・配給のご提案を受け付けています。",
         "button": "共同制作の提案"
+      }
+    },
+    {
+      "show": true,
+      "home": false,
+      "area": "content",
+      "status": "준비 중",
+      "title": "AI 인플루언서·숏드라마 협업 브랜드",
+      "when": "2027년 상시",
+      "start": "",
+      "end": "",
+      "body": "자체 AI 인플루언서의 숏폼 콘텐츠와 세로형 숏드라마를 준비하고 있습니다. 협업을 원하는 브랜드의 문의를 받습니다.",
+      "button": "협업 문의",
+      "contact": "short",
+      "ja": {
+        "title": "AIインフルエンサー・ショートドラマの協業ブランド",
+        "when": "2027年随時",
+        "body": "自社AIインフルエンサーのショート動画と、縦型ショートドラマを準備しています。協業をご希望のブランドさまのご相談を承ります。",
+        "button": "協業の相談"
       }
     },
     {
@@ -186,16 +224,6 @@ window.SITE = {
       "image": "assets/img/pop-park24.webp"
     },
     {
-      "date": "2023.9.4 – 10.3",
-      "place": "부산 피아크 5F",
-      "what": "코스뷰티 팝업",
-      "ja": {
-        "place": "釜山 P.ARK 5F",
-        "what": "COSSBEAUTYポップアップ"
-      },
-      "image": "assets/img/pop-park23.webp"
-    },
-    {
       "date": "2023.6.26 – 28",
       "place": "도쿄 시부야 스크램블 스퀘어 5F",
       "what": "알스파이더 팝업",
@@ -208,76 +236,338 @@ window.SITE = {
   ],
   "partners": [
     {
+      "name": "tvN",
+      "logo": "",
+      "area": "content",
+      "group": "media",
+      "show": true,
+      "ja": {}
+    },
+    {
+      "name": "SBS",
+      "logo": "",
+      "area": "content",
+      "group": "media",
+      "show": true,
+      "ja": {}
+    },
+    {
+      "name": "YTN",
+      "logo": "",
+      "area": "content",
+      "group": "media",
+      "show": true,
+      "ja": {}
+    },
+    {
+      "name": "부산MBC",
+      "logo": "",
+      "area": "content",
+      "group": "media",
+      "show": true,
+      "ja": {
+        "name": "釜山MBC"
+      }
+    },
+    {
+      "name": "홈앤쇼핑",
+      "logo": "",
+      "area": "content",
+      "group": "media",
+      "show": true,
+      "ja": {
+        "name": "Home&Shopping"
+      }
+    },
+    {
+      "name": "공영홈쇼핑",
+      "logo": "",
+      "area": "content",
+      "group": "media",
+      "show": true,
+      "ja": {
+        "name": "公営ホームショッピング"
+      }
+    },
+    {
       "name": "NH농협금융 올원더풀",
       "logo": "assets/partners/nh.webp",
       "area": "content",
-      "show": true
-    },
-    {
-      "name": "부산진해경제자유구역청 BJFEZ",
-      "logo": "assets/partners/bjfez.webp",
-      "area": "both",
-      "show": true
-    },
-    {
-      "name": "부산진구",
-      "logo": "assets/partners/busanjin.webp",
-      "area": "content",
-      "show": true
+      "show": true,
+      "group": "brand",
+      "ja": {
+        "name": "NH農協金融"
+      }
     },
     {
       "name": "테스토코리아 testo",
       "logo": "assets/partners/testo.webp",
       "area": "content",
-      "show": true
+      "show": true,
+      "group": "brand",
+      "ja": {
+        "name": "testo Korea"
+      }
     },
     {
       "name": "언더테크 UNDER TECH",
       "logo": "assets/partners/undertech.webp",
       "area": "content",
-      "show": true
+      "show": true,
+      "group": "brand",
+      "ja": {
+        "name": "UNDER TECH"
+      }
+    },
+    {
+      "name": "보나파이드 BONAFIDE",
+      "logo": "assets/partners/bonafide.webp",
+      "area": "content",
+      "group": "brand",
+      "show": true,
+      "ja": {
+        "name": "BONAFIDE"
+      }
+    },
+    {
+      "name": "CELESTYN",
+      "logo": "",
+      "area": "content",
+      "group": "brand",
+      "show": true,
+      "ja": {}
+    },
+    {
+      "name": "ROCKFISH WEATHERWEAR",
+      "logo": "",
+      "area": "content",
+      "group": "brand",
+      "show": true,
+      "ja": {}
+    },
+    {
+      "name": "노비타",
+      "logo": "",
+      "area": "content",
+      "group": "brand",
+      "show": true,
+      "ja": {
+        "name": "novita"
+      }
+    },
+    {
+      "name": "케이드래곤",
+      "logo": "",
+      "area": "content",
+      "group": "brand",
+      "show": true,
+      "ja": {
+        "name": "K-DRAGON"
+      }
+    },
+    {
+      "name": "부산진해경제자유구역청 BJFEZ",
+      "logo": "assets/partners/bjfez.webp",
+      "area": "content",
+      "show": true,
+      "group": "public",
+      "ja": {
+        "name": "釜山鎮海経済自由区域庁 BJFEZ"
+      }
+    },
+    {
+      "name": "부산진구",
+      "logo": "assets/partners/busanjin.webp",
+      "area": "content",
+      "show": true,
+      "group": "public",
+      "ja": {
+        "name": "釜山鎮区"
+      }
+    },
+    {
+      "name": "해양수산부",
+      "logo": "",
+      "area": "content",
+      "group": "public",
+      "show": true,
+      "ja": {
+        "name": "韓国 海洋水産部"
+      }
+    },
+    {
+      "name": "국립중앙박물관",
+      "logo": "",
+      "area": "content",
+      "group": "public",
+      "show": true,
+      "ja": {
+        "name": "韓国 国立中央博物館"
+      }
+    },
+    {
+      "name": "세계태권도연맹",
+      "logo": "",
+      "area": "content",
+      "group": "public",
+      "show": true,
+      "ja": {
+        "name": "World Taekwondo"
+      }
+    },
+    {
+      "name": "동서대학교",
+      "logo": "assets/partners/dongseo.webp",
+      "area": "content",
+      "group": "public",
+      "show": true,
+      "ja": {
+        "name": "東西大学校"
+      }
+    },
+    {
+      "name": "ONE FUKUOKA BLDG.",
+      "logo": "",
+      "area": "retail",
+      "group": "place",
+      "show": true,
+      "ja": {}
+    },
+    {
+      "name": "시부야 스크램블 스퀘어",
+      "logo": "",
+      "area": "retail",
+      "group": "place",
+      "show": true,
+      "ja": {
+        "name": "渋谷スクランブルスクエア"
+      }
+    },
+    {
+      "name": "시부야 히카리에",
+      "logo": "",
+      "area": "retail",
+      "group": "place",
+      "show": true,
+      "ja": {
+        "name": "渋谷ヒカリエ"
+      }
+    },
+    {
+      "name": "도큐백화점",
+      "logo": "",
+      "area": "retail",
+      "group": "place",
+      "show": true,
+      "ja": {
+        "name": "東急百貨店"
+      }
+    },
+    {
+      "name": "P.ARK",
+      "logo": "",
+      "area": "retail",
+      "group": "place",
+      "show": true,
+      "ja": {}
     },
     {
       "name": "코스뷰티 COSS BEAUTY",
       "logo": "assets/partners/cossbeauty.webp",
       "area": "retail",
-      "show": true
+      "show": true,
+      "group": "brand",
+      "ja": {
+        "name": "COSS BEAUTY"
+      }
     },
     {
       "name": "르아위 leAwi",
       "logo": "assets/partners/leawi.webp",
       "area": "retail",
-      "show": true
+      "show": true,
+      "group": "brand",
+      "ja": {
+        "name": "leAwi"
+      }
+    },
+    {
+      "name": "R-SPIDER",
+      "logo": "assets/partners/rspider.webp",
+      "area": "retail",
+      "group": "brand",
+      "show": true,
+      "ja": {}
+    },
+    {
+      "name": "CELESTYN",
+      "logo": "",
+      "area": "retail",
+      "group": "brand",
+      "show": true,
+      "ja": {}
     },
     {
       "name": "디어시스터 Dear Sister",
-      "logo": "assets/partners/dearsister.webp",
+      "logo": "assets/partners/dearsister-k.webp",
       "area": "retail",
-      "show": true
+      "show": true,
+      "group": "brand",
+      "ja": {
+        "name": "Dear Sister"
+      }
     },
     {
       "name": "누베리 NUVARY",
       "logo": "assets/partners/nuvary.webp",
       "area": "retail",
-      "show": true
+      "show": true,
+      "group": "brand",
+      "ja": {
+        "name": "NUVARY"
+      }
     },
     {
       "name": "HOMARE",
-      "logo": "assets/partners/homare.webp",
+      "logo": "assets/partners/homare-k.webp",
       "area": "retail",
-      "show": true
+      "show": true,
+      "group": "brand",
+      "ja": {}
     },
     {
       "name": "OITOMI",
       "logo": "assets/partners/oitomi.webp",
       "area": "retail",
-      "show": true
+      "show": true,
+      "group": "brand",
+      "ja": {}
     },
     {
       "name": "TOKYO LINQS",
-      "logo": "assets/partners/tokyolinqs.webp",
+      "logo": "assets/partners/tokyolinqs-k.webp",
       "area": "retail",
-      "show": true
+      "show": true,
+      "group": "brand",
+      "ja": {}
+    },
+    {
+      "name": "Coe.",
+      "logo": "",
+      "area": "retail",
+      "group": "brand",
+      "show": true,
+      "ja": {}
+    },
+    {
+      "name": "남부철기",
+      "logo": "",
+      "area": "retail",
+      "group": "brand",
+      "show": true,
+      "ja": {
+        "name": "南部鉄器"
+      }
     }
   ],
   "contactTypes": {
@@ -285,6 +575,7 @@ window.SITE = {
     "japan": "일본 유통·진출",
     "film": "영화·애니메이션 제작",
     "ad": "광고·기업 영상",
+    "short": "AI 인플루언서·숏드라마",
     "event": "전시·이벤트 기획·대행",
     "coprod": "공동 제작·투자",
     "consult": "제작 컨설팅",
@@ -296,6 +587,7 @@ window.SITE = {
     "japan": "日本での流通・販売",
     "film": "映画・アニメ制作",
     "ad": "広告・企業映像",
+    "short": "AIインフルエンサー・ショートドラマ",
     "event": "展示・イベントの企画運営",
     "coprod": "共同制作・出資",
     "consult": "制作コンサルティング",
