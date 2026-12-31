@@ -349,3 +349,20 @@ html[lang=ja] .door strong{font-size:clamp(30px,3.8vw,62px);letter-spacing:-.03e
 @media (max-width:760px){html[lang=ja] .bar nav .w{display:none}}
 .btn.line:hover{clip-path:none;background:#000;color:#fff}
 html[lang=ja] .map-l h2{font-size:clamp(28px,2.9vw,48px)}
+
+/* 하위 브랜드 이름표: 회사 로고 뒤에 사업 이름 */
+.lock{display:inline-flex;align-items:center;gap:.42em;font-size:30px;line-height:1;white-space:nowrap}
+.lock svg{height:.98em;width:auto;display:block}
+.lock b{font-weight:600;letter-spacing:.01em;font-size:.94em}
+.lock img{height:1.05em;width:auto}
+.lockline{margin:0 0 16px!important;max-width:none!important}
+.door small{font-size:15px;opacity:.72}.door-r small{align-self:flex-end}.tall .door-r small{align-self:auto}
+.two>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,7vw,128px);margin-top:clamp(40px,6.4vw,104px)}
+.two article>img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.two h3{margin:28px 0 18px;letter-spacing:0;line-height:1}
+.two article>p{max-width:32em}
+.two ul{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;margin:24px 0 30px;border-bottom:1px solid #a8a8a8}
+.two li{border-top:1px solid #a8a8a8;padding:11px 0;font-weight:600}
+@media (max-width:760px){.two>div{grid-template-columns:minmax(0,1fr);gap:72px}.two ul{grid-template-columns:1fr}.lock{font-size:22px}.lockline{margin-bottom:10px!important}.door small{font-size:14px}}
+.r-hero-text>p{max-width:23em}
+.tall .door small{display:none}
