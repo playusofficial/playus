@@ -426,6 +426,164 @@ window.SITE = {
       }
     },
     {
+      "name": "HIMALAYA KOREA",
+      "logo": "",
+      "area": "retail",
+      "group": "kbrand",
+      "show": true,
+      "ja": {}
+    },
+    {
+      "name": "R-SPIDER",
+      "logo": "assets/partners/rspider.webp",
+      "area": "retail",
+      "group": "kbrand",
+      "show": true,
+      "ja": {}
+    },
+    {
+      "name": "CELESTYN",
+      "logo": "",
+      "area": "retail",
+      "group": "kbrand",
+      "show": true,
+      "ja": {}
+    },
+    {
+      "name": "보나파이드 BONAFIDE",
+      "logo": "assets/partners/bonafide.webp",
+      "area": "retail",
+      "group": "kbrand",
+      "show": true,
+      "ja": {
+        "name": "BONAFIDE"
+      }
+    },
+    {
+      "name": "르아위 leAwi",
+      "logo": "assets/partners/leawi.webp",
+      "area": "retail",
+      "show": true,
+      "group": "kbrand",
+      "ja": {
+        "name": "leAwi"
+      }
+    },
+    {
+      "name": "CATS & SOUP",
+      "logo": "",
+      "area": "retail",
+      "group": "kbrand",
+      "show": true,
+      "ja": {}
+    },
+    {
+      "name": "IANCELL",
+      "logo": "",
+      "area": "retail",
+      "group": "kbrand",
+      "show": true,
+      "ja": {}
+    },
+    {
+      "name": "쁘띠앤",
+      "logo": "",
+      "area": "retail",
+      "group": "kbrand",
+      "show": true,
+      "ja": {
+        "name": "PetitN"
+      }
+    },
+    {
+      "name": "comeinsideme",
+      "logo": "",
+      "area": "retail",
+      "group": "kbrand",
+      "show": true,
+      "ja": {}
+    },
+    {
+      "name": "수피오",
+      "logo": "",
+      "area": "retail",
+      "group": "kbrand",
+      "show": true,
+      "ja": {
+        "name": "スピオ"
+      }
+    },
+    {
+      "name": "ROCKFISH WEATHERWEAR",
+      "logo": "",
+      "area": "retail",
+      "group": "kbrand",
+      "show": true,
+      "ja": {}
+    },
+    {
+      "name": "디어시스터 Dear Sister",
+      "logo": "assets/partners/dearsister-k.webp",
+      "area": "retail",
+      "show": false,
+      "group": "kbrand",
+      "ja": {
+        "name": "Dear Sister"
+      }
+    },
+    {
+      "name": "누베리 NUVARY",
+      "logo": "assets/partners/nuvary.webp",
+      "area": "retail",
+      "show": false,
+      "group": "kbrand",
+      "ja": {
+        "name": "NUVARY"
+      }
+    },
+    {
+      "name": "HOMARE",
+      "logo": "assets/partners/homare-k.webp",
+      "area": "retail",
+      "show": true,
+      "group": "jbrand",
+      "ja": {}
+    },
+    {
+      "name": "OITOMI",
+      "logo": "assets/partners/oitomi.webp",
+      "area": "retail",
+      "show": true,
+      "group": "jbrand",
+      "ja": {}
+    },
+    {
+      "name": "TOKYO LINQS",
+      "logo": "assets/partners/tokyolinqs-k.webp",
+      "area": "retail",
+      "show": true,
+      "group": "jbrand",
+      "ja": {}
+    },
+    {
+      "name": "Coe.",
+      "logo": "",
+      "area": "retail",
+      "group": "jbrand",
+      "show": true,
+      "ja": {}
+    },
+    {
+      "name": "남부철기",
+      "logo": "",
+      "area": "retail",
+      "group": "jbrand",
+      "show": true,
+      "ja": {
+        "name": "南部鉄器"
+      }
+    },
+    {
       "name": "ONE FUKUOKA BLDG.",
       "logo": "",
       "area": "retail",
@@ -470,109 +628,11 @@ window.SITE = {
       "group": "place",
       "show": true,
       "ja": {}
-    },
-    {
-      "name": "코스뷰티 COSS BEAUTY",
-      "logo": "assets/partners/cossbeauty.webp",
-      "area": "retail",
-      "show": true,
-      "group": "brand",
-      "ja": {
-        "name": "COSS BEAUTY"
-      }
-    },
-    {
-      "name": "르아위 leAwi",
-      "logo": "assets/partners/leawi.webp",
-      "area": "retail",
-      "show": true,
-      "group": "brand",
-      "ja": {
-        "name": "leAwi"
-      }
-    },
-    {
-      "name": "R-SPIDER",
-      "logo": "assets/partners/rspider.webp",
-      "area": "retail",
-      "group": "brand",
-      "show": true,
-      "ja": {}
-    },
-    {
-      "name": "CELESTYN",
-      "logo": "",
-      "area": "retail",
-      "group": "brand",
-      "show": true,
-      "ja": {}
-    },
-    {
-      "name": "디어시스터 Dear Sister",
-      "logo": "assets/partners/dearsister-k.webp",
-      "area": "retail",
-      "show": true,
-      "group": "brand",
-      "ja": {
-        "name": "Dear Sister"
-      }
-    },
-    {
-      "name": "누베리 NUVARY",
-      "logo": "assets/partners/nuvary.webp",
-      "area": "retail",
-      "show": true,
-      "group": "brand",
-      "ja": {
-        "name": "NUVARY"
-      }
-    },
-    {
-      "name": "HOMARE",
-      "logo": "assets/partners/homare-k.webp",
-      "area": "retail",
-      "show": true,
-      "group": "brand",
-      "ja": {}
-    },
-    {
-      "name": "OITOMI",
-      "logo": "assets/partners/oitomi.webp",
-      "area": "retail",
-      "show": true,
-      "group": "brand",
-      "ja": {}
-    },
-    {
-      "name": "TOKYO LINQS",
-      "logo": "assets/partners/tokyolinqs-k.webp",
-      "area": "retail",
-      "show": true,
-      "group": "brand",
-      "ja": {}
-    },
-    {
-      "name": "Coe.",
-      "logo": "",
-      "area": "retail",
-      "group": "brand",
-      "show": true,
-      "ja": {}
-    },
-    {
-      "name": "남부철기",
-      "logo": "",
-      "area": "retail",
-      "group": "brand",
-      "show": true,
-      "ja": {
-        "name": "南部鉄器"
-      }
     }
   ],
   "contactTypes": {
-    "popup": "일본 팝업 참여",
-    "japan": "일본 유통·진출",
+    "popup": "COSS BEAUTY 팝업 참여",
+    "japan": "PLAYUS JAPAN 일본 유통·진출",
     "film": "영화·애니메이션 제작",
     "ad": "광고·기업 영상",
     "short": "AI 인플루언서·숏드라마",
@@ -583,8 +643,8 @@ window.SITE = {
     "etc": "그 밖의 문의"
   },
   "contactTypesJa": {
-    "popup": "ポップアップ出店・会場",
-    "japan": "日本での流通・販売",
+    "popup": "COSS BEAUTY ポップアップ出店・会場",
+    "japan": "PLAYUS JAPAN 日本での流通・販売",
     "film": "映画・アニメ制作",
     "ad": "広告・企業映像",
     "short": "AIインフルエンサー・ショートドラマ",
