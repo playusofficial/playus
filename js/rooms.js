@@ -6,14 +6,14 @@
   const list = () => { box.classList.add('list'); document.body.classList.add('list'); };
   if (REDUCED) { list(); return; }
   const side = L.map(l => l.dataset.side), nR = side.filter(s => s === 'retail').length; let tall = null, on = -1, m, drag = null, yaw = 0, pit = 0, zoom = 1, hop = 0, queue = [], shown = new Set();
-  const pos = i => { const r = side[i] === 'retail', k = r ? i : i - nR; return tall ? [(k % 3 - 1) * 6.3, r ? 9.9 - Math.floor(k / 3) * 6.5 : -3.3 - Math.floor(k / 3) * 6.5] : r ? [-9.7 + (k % 2) * 6.4, 6.4 - Math.floor(k / 2) * 6.4] : [3.3 + (k % 3) * 6.4, 6.4 - Math.floor(k / 3) * 6.4]; };
+  const pos = i => { const r = side[i] === 'retail', k = r ? i : i - nR; return tall ? [(k % 3 - 1) * 6.3, r ? 13 - Math.floor(k / 3) * 7.8 : -4.3 - Math.floor(k / 3) * 7.8] : r ? [-9.7 + (k % 2) * 6.4, 6.4 - Math.floor(k / 2) * 6.4] : [3.3 + (k % 3) * 6.4, 6.4 - Math.floor(k / 3) * 6.4]; };
   const floor = () => { const F = tall ? [{ x0: -150, y0: 0, x1: 150, y1: 190, c: 1 }, { x0: -150, y0: -150, x1: 150, y1: 0, c: 0 }] : [{ x0: -150, y0: -150, x1: 0, y1: 190, c: 1 }, { x0: 0, y0: -150, x1: 150, y1: 190, c: 0 }], t = .035; L.forEach((_, i) => { const [x, y] = pos(i), c = side[i] === 'retail' ? .8 : .24, a = 2.86, b = 2.3; [[x - a, y - b, x + a, y - b + t], [x - a, y + b - t, x + a, y + b], [x - a, y - b, x - a + t, y + b], [x + a - t, y - b, x + a, y + b]].forEach(q => F.push({ x0: q[0], y0: q[1], x1: q[2], y1: q[3], c, z: -.203 })); }); return F; };
   const isTall = () => innerWidth / innerHeight < .9;
   tall = isTall();
   const fit = (c, w, h, ww, wh) => { const t = Math.tan(c.fov * Math.PI / 360); return Math.max(ww / 2 / (t * w / h), wh / 2 / t); };
   function aim() {
     if (!m) return; const w = m.w, h = m.h, g = m.goal; let d;
-    if (on < 0) { d = fit(m.cam, w, h, tall ? 21 : 35, tall ? 34 : 25); Object.assign(g, { tx: tall ? 0 : 3.25, ty: tall ? -3.4 : -.9, tz: 0, pitch: .98 + pit, yaw: (tall ? 0 : -.22) + yaw, dist: d * zoom, ox: 0, oy: tall ? .02 : -.02 }); }
+    if (on < 0) { d = fit(m.cam, w, h, tall ? 21 : 35, tall ? 33.6 * h / Math.max(200, h - (h < 720 ? 185 : 225)) : 25); Object.assign(g, { tx: tall ? 0 : 3.25, ty: tall ? -3.9 : -.9, tz: 0, pitch: .98 + pit, yaw: (tall ? 0 : -.22) + yaw, dist: d * zoom, ox: 0, oy: tall ? .02 : -.02 }); }
     else { const [x, y] = pos(on), r = side[on] === 'retail'; d = fit(m.cam, w, h, tall ? 6.2 : 10.6, tall ? 10.4 : 6); Object.assign(g, { tx: x, ty: y, tz: .75, pitch: .42 + pit, yaw: (r ? .3 : -.3) + yaw, dist: d * zoom + hop, ox: tall ? 0 : r ? .32 : -.32, oy: tall ? .3 : .02 }); }
     m.kick();
   }
@@ -25,7 +25,9 @@
   const step = d => pick(on < 0 ? (d > 0 ? 0 : N - 1) : (on + d + N) % N);
   /* 이름표 */
   const tags = L.map((l, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = l.querySelector('h2').textContent; b.className = side[i]; b.addEventListener('click', () => pick(i)); $('#tags').append(b); return b; });
-  function after() { tags.forEach((b, i) => { const [x, y] = pos(i), q = m.project(x, y - 2.34, -.2); if (!q || on >= 0) { b.style.visibility = 'hidden'; return; } b.style.visibility = shown.has(i) ? 'visible' : 'hidden'; b.style.transform = `translate(-50%,2px) translate(${q[0].toFixed(1)}px,${q[1].toFixed(1)}px)`; });
+  /* 좁은 화면에서는 이름표가 옆 방을 넘지 않게 칸 너비에 맞춤 */
+  const wide = () => { if (!tall || on >= 0) return ''; const a = m.project(-6.3, 5.2, 0), b = m.project(0, 5.2, 0); return a && b ? Math.max(60, Math.hypot(b[0] - a[0], b[1] - a[1]) - 6).toFixed(0) + 'px' : ''; };
+  function after() { const mw = wide(); $('#tags').classList.toggle('sm', !!mw && parseInt(mw) < 100); tags.forEach((b, i) => { const [x, y] = pos(i), q = m.project(x, y - 2.34, -.2); if (!q || on >= 0) { b.style.visibility = 'hidden'; return; } if (b.style.maxWidth !== mw) b.style.maxWidth = mw; b.style.visibility = shown.has(i) ? 'visible' : 'hidden'; b.style.transform = `translate(-50%,2px) translate(${q[0].toFixed(1)}px,${q[1].toFixed(1)}px)`; });
     m.items.forEach(s => { const q = m.project(s.x, s.y, .6); s.hide = (on >= 0 && s.i !== on && (!s.at.length || s.amp[1] < .06)) || !q || (on >= 0 && (q[0] < -m.w * .9 || q[0] > m.w * 1.9 || q[1] < -m.h || q[1] > m.h * 2.2)); }); }
   try { m = new Mini(cv, { sets: [], floor: floor(), far: 260, maxTex: innerWidth < 761 ? 768 : 0, par: .5, after, cam: { pitch: .8, yaw: -.6, dist: tall ? 80 : 62, tx: tall ? 0 : 3.25, ty: 0, tz: 0, fov: 26, ox: 0, oy: 0 }, layout: () => { if (!m) return; const t = isTall(); if (t !== tall) { tall = t; m.items.forEach(s => { [s.x, s.y] = pos(s.i); }); if (m.floor) m.ground(floor()); } aim(); } }); } catch (_) { list(); return; }
   cv.addEventListener('minidead', list); window.TOUR = { m, pick };
