@@ -243,18 +243,23 @@
   Object.entries(TYPES).forEach(([k, v]) => { const l = el('label'), i = el('input'); i.type = 'radio'; i.name = 'type'; i.value = k; l.append(i, el('span', '', v)); types.append(l); });
   const NOTE = S.formEndpoint ? T.privacy : T.mail + S.email + T.to;
   note.textContent = NOTE; if (S.formEndpoint) send.textContent = T.send;
+  /* 내용 첫 줄의 [제목]은 고른 문의를 따라 바뀜. 방문자가 직접 쓴 글은 그대로 둠 */
+  let about = '', aboutType = '';
+  const bare = () => { const m = form.message.value, n = m.indexOf('\n'), one = (n < 0 ? m : m.slice(0, n)).trim(); return [...Object.values(TYPES), ...$$('[data-about]').map(b => b.dataset.about)].some(t => one === '[' + t + ']') ? (n < 0 ? '' : m.slice(n + 1)) : m; };
+  const head = () => { const t = $('input:checked', types), h = !t ? '' : about && t.value === aboutType ? about : TYPES[t.value]; form.message.value = (h ? '[' + h + ']\n' : '') + bare(); };
+  types.addEventListener('change', head);
   function closeContact() { if (dlg.open) dlg.close(); }
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-contact]'); if (!b) return;
     const k = b.dataset.contact, r = $(`input[value="${k || 'etc'}"]`, types); $$('input', types).forEach(i => { i.checked = false; }); if (k && r) r.checked = true;
-    if (b.dataset.about && !form.message.value.trim()) form.message.value = '[' + b.dataset.about + ']\n';
+    about = b.dataset.about || ''; aboutType = k; head();
     err.textContent = ''; note.textContent = NOTE; dlg.showModal(); (k ? form.elements.name : $('input', types)).focus();
   });
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
   function collect() {
     const f = form.elements, t = $('input:checked', types), miss = [];
     if (!t) miss.push(T.kind); if (!f.name.value.trim()) miss.push(T.name);
-    if (!/^\S+@\S+\.\S+$/.test(f.email.value.trim())) miss.push(T.email); if (!f.message.value.trim()) miss.push(T.body);
+    if (!/^\S+@\S+\.\S+$/.test(f.email.value.trim())) miss.push(T.email); if (!bare().trim() && !(about && t && t.value === aboutType)) miss.push(T.body);
     if (miss.length) { err.textContent = T.check + miss.join(', '); return null; }
     err.textContent = ''; const kind = TYPES[t.value];
     return { subject: `${T.subj}${kind} - ${f.company.value.trim() || f.name.value.trim()}`, kind,
