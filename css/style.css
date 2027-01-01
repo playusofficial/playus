@@ -490,5 +490,5 @@ html[lang=ja] .beats h2{font-size:clamp(28px,3.9vw,70px);line-height:1.24}
 .wins i{font-style:normal;font-weight:600}
 .wins button:focus-visible{outline:3px solid #000;outline-offset:4px}
 @media (max-width:760px){.wins ol{height:auto;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-padding:0 var(--pad)}.wins ol::-webkit-scrollbar{display:none}.wins li,.wins li.on{flex:0 0 82%;aspect-ratio:8/9;scroll-snap-align:center}.wins span{opacity:1;left:20px;bottom:18px}.wins button::after{opacity:1}}
-.wl-c{left:50%;transform:translateX(-50%);background:none;opacity:.8}
+.wl-c{left:50%;transform:translateX(-50%);}
 @media (max-width:760px){.wl-c{display:none}}
