@@ -451,7 +451,7 @@ body.rooms-page.list,.rooms-page.list #tour{background:#fff}
 .rooms-page .list .btn{background:#000!important;color:#fff!important;border-color:#000!important}
 @media (max-aspect-ratio:9/10){
   .tour-h{top:72px;font-size:28px}.tour-load{top:74px}
-  .tags button{white-space:normal;font-size:12px;width:112px;padding:2px;text-align:center}
+  .tags button{white-space:normal;font-size:12px;width:112px;padding:2px;text-align:center}.tags.sm button{font-size:10.5px;letter-spacing:-.05em;line-height:1.15;padding:1px 0}html[lang=ja] .tags button{font-size:10.5px;letter-spacing:-.06em;line-height:1.15}html[lang=ja] .tags.sm button{font-size:9.5px;letter-spacing:-.08em}
   .rooms>li,.rooms>li.on{top:auto;bottom:0;left:0!important;right:0!important;width:auto;transform:none;padding:26px var(--pad) 96px}
   .rooms>li:not(.on){transform:translateY(30px)}
   .rooms>li[data-side=retail]{background:rgba(255,255,255,.99)}.rooms>li[data-side=content]{background:rgba(0,0,0,.99)}
